@@ -335,116 +335,132 @@ public class BattleBot : BotTemplate
 
         if (invinsible == false)
         {
-            foreach (NextMove oppMove in allMovesOpp)
+            foreach (Piece oppPiece in allPiecesOpp)
             {
-                Piece badPiece;
-                coords badCoords;
-                string moveTypeOpp = oppMove.moveType;
-
-                if (moveTypeOpp == "move")
+                if (oppPiece.baseType == "Pawn")
                 {
-                    Move mv = oppMove.move;
-
-                    badPiece = mv.p;
-                    badCoords = mv.coords;
-                }
-                else
-                {
-                    PieceAbility pa = oppMove.ability;
-
-                    badPiece = pa.piece;
-                    badCoords = pa.coords;
-                }
-
-                if (badPiece is null)
-                {
-                    gameData.helper.addBotMessage("Crash dodged");
-                    cull = true;
-                }
-                if (coords.x == badCoords.x && coords.y == badCoords.y && cull == false)
-                {
-                    if (coords.x != badPiece.position.x || coords.y != badPiece.position.y)
+                    coords[] attacks = oppPiece.attacks;
+                    foreach (coords attack in attacks)
                     {
-                        if (badPiece.baseType == "King" && HelperFunctions.checkState(badPiece, PieceState.Delayed) == false)
+                        if (attack.x == coords.x && attack.y == coords.y)
                         {
-                            BoardState cloneStateOppKing;
-                            if (moveTypeOpp == "move")
-                            {
-                                cloneStateOppKing = simulatePieceMove(this, this.currentBoardState, badPiece, badCoords);
-                            }
-                            else
-                            {
-                                cloneStateOppKing = simulatePieceAbility(this, this.currentBoardState, oppMove.ability);
-                            }
-
-                            bool pieceProtected = false;
-                            List<NextMove> allMoves3rd = getAllPossibleBotMovesAndAbilities(this, bs, this.color * 1);
-                            foreach (NextMove simMove in allMoves3rd)
-                            {
-                                Piece simPiece;
-                                coords simCoords;
-                                string moveTypeSim = simMove.moveType;
-
-                                if (moveTypeSim == "move")
-                                {
-                                    Move mv = simMove.move;
-
-                                    simPiece = mv.p;
-                                    simCoords = mv.coords;
-                                }
-                                else
-                                {
-                                    PieceAbility pa = simMove.ability;
-
-                                    simPiece = pa.piece;
-                                    simCoords = pa.coords;
-                                }
-
-                                if (simCoords.x == oppKingPos.x && simCoords.y == oppKingPos.y)
-                                {
-                                    pieceProtected = true;
-                                }
-                            }
-
-                            if (pieceProtected == false)
-                            {
-                                //gameData.helper.addBotMessage("Caught something without simulating (king)");
-                                cull = true;
-                            }
-                        }
-                        else if (badPiece.baseType != "King")
-                        {
-                            /*skipSim = true;
-                            for (int i = 0; i < battleSquares.Count; i++)
-                            {
-                                if (coords.x == battleSquares[i].square.x && coords.y == battleSquares[i].square.y)
-                                {
-                                    //Maybe only accept the zeros here if the
-                                    //Bot is winning and willing to trade
-                                    if (battleSquares[i].numPieces <= 0)
-                                    {
-                                        cull = true;
-                                    }
-                                    else if (battleSquares[i].points <= 0)
-                                    {
-                                        cull = true;
-                                    }
-                                }
-                            }*/
-                            //gameData.helper.addBotMessage("Caught something without simulating");
                             cull = true;
-                            //gameData.helper.addBotMessage("Caught something without simulating");
                         }
                     }
                 }
             }
 
-            //Add an attack check right here for pawn attacks.
+            if (cull == false)
+            {
+                foreach (NextMove oppMove in allMovesOpp)
+                {
+                    Piece badPiece;
+                    coords badCoords;
+                    string moveTypeOpp = oppMove.moveType;
+
+                    if (moveTypeOpp == "move")
+                    {
+                        Move mv = oppMove.move;
+
+                        badPiece = mv.p;
+                        badCoords = mv.coords;
+                    }
+                    else
+                    {
+                        PieceAbility pa = oppMove.ability;
+
+                        badPiece = pa.piece;
+                        badCoords = pa.coords;
+                    }
+
+                    if (badPiece is null)
+                    {
+                        gameData.helper.addBotMessage("Crash dodged");
+                        cull = true;
+                    }
+                    if (coords.x == badCoords.x && coords.y == badCoords.y && cull == false)
+                    {
+                        if (coords.x != badPiece.position.x || coords.y != badPiece.position.y)
+                        {
+                            if (badPiece.baseType == "King" && HelperFunctions.checkState(badPiece, PieceState.Delayed) == false)
+                            {
+                                BoardState cloneStateOppKing;
+                                if (moveTypeOpp == "move")
+                                {
+                                    cloneStateOppKing = simulatePieceMove(this, this.currentBoardState, badPiece, badCoords);
+                                }
+                                else
+                                {
+                                    cloneStateOppKing = simulatePieceAbility(this, this.currentBoardState, oppMove.ability);
+                                }
+
+                                bool pieceProtected = false;
+                                List<NextMove> allMoves3rd = getAllPossibleBotMovesAndAbilities(this, bs, this.color * 1);
+                                foreach (NextMove simMove in allMoves3rd)
+                                {
+                                    Piece simPiece;
+                                    coords simCoords;
+                                    string moveTypeSim = simMove.moveType;
+
+                                    if (moveTypeSim == "move")
+                                    {
+                                        Move mv = simMove.move;
+
+                                        simPiece = mv.p;
+                                        simCoords = mv.coords;
+                                    }
+                                    else
+                                    {
+                                        PieceAbility pa = simMove.ability;
+
+                                        simPiece = pa.piece;
+                                        simCoords = pa.coords;
+                                    }
+
+                                    if (simCoords.x == oppKingPos.x && simCoords.y == oppKingPos.y)
+                                    {
+                                        pieceProtected = true;
+                                    }
+                                }
+
+                                if (pieceProtected == false)
+                                {
+                                    //gameData.helper.addBotMessage("Caught something without simulating (king)");
+                                    cull = true;
+                                }
+                            }
+                            else if (badPiece.baseType != "King")
+                            {
+                                /*skipSim = true;
+                                for (int i = 0; i < battleSquares.Count; i++)
+                                {
+                                    if (coords.x == battleSquares[i].square.x && coords.y == battleSquares[i].square.y)
+                                    {
+                                        //Maybe only accept the zeros here if the
+                                        //Bot is winning and willing to trade
+                                        if (battleSquares[i].numPieces <= 0)
+                                        {
+                                            cull = true;
+                                        }
+                                        else if (battleSquares[i].points <= 0)
+                                        {
+                                            cull = true;
+                                        }
+                                    }
+                                }*/
+                                //gameData.helper.addBotMessage("Caught something without simulating");
+                                cull = true;
+                                //gameData.helper.addBotMessage("Caught something without simulating");
+                            }
+                        }
+                    }
+                }
+            }
 
             if (cull == false)// && skipSim == false)
             {
                 BoardState clonestate = simulateMove(bs, nextMove);
-                List<NextMove> allMovesOpp2 = getAllPossibleBotMovesAndAbilities(this, bs, this.color * -1);
+                List<NextMove> allMovesOpp2 = getAllPossibleBotMovesAndAbilities(this, clonestate, this.color * -1);
 
                 foreach (NextMove oppMove in allMovesOpp2)
                 {
@@ -481,7 +497,8 @@ public class BattleBot : BotTemplate
                     //
                     //
 
-                    if (cull == false)
+                    //This doesn't work either
+                    /*if (cull == false)
                     {
                         List<Piece> allPieces = BotHelperFunctions.getPiecesOnBoardState(this.currentBoardState, this.color);
                         foreach (Piece possibleDeadPiece in allPieces)
@@ -492,7 +509,7 @@ public class BattleBot : BotTemplate
                                 cull = true;
                             }
                         }
-                    }
+                    }*/
                 }
             }
         }
@@ -684,13 +701,13 @@ public class BattleBot : BotTemplate
                     movePoints += myPiece.points;
                 }
 
-                foreach (Piece oppPiece in allPiecesOpp)
+                /*foreach (Piece oppPiece in allPiecesOpp)
                 {
                     if (oppPiece.position.x == myCoords.x && oppPiece.position.y == myCoords.y)
                     {
                         movePoints += oppPiece.points; //Changed for now
                     }
-                }
+                }*/
 
                 if (HelperFunctions.checkState(myPiece, PieceState.Dematerialized) && nextMove.moveType != "move")
                 {
@@ -736,28 +753,29 @@ public class BattleBot : BotTemplate
                     movePoints += 10000;
                 }
 
-                foreach (NextMove nextMoveSecond in allMovesSecond)
+                if (moveSafe == true)
                 {
-                    Piece myPiece2;
-                    coords myCoords2;
-
-                    if (nextMoveSecond.moveType == "move")
+                    foreach (NextMove nextMoveSecond in allMovesSecond)
                     {
-                        Move mv = nextMoveSecond.move;
+                        Piece myPiece2;
+                        coords myCoords2;
 
-                        myPiece2 = mv.p;
-                        myCoords2 = mv.coords;
-                    }
-                    else
-                    {
-                        PieceAbility pa = nextMoveSecond.ability;
+                        if (nextMoveSecond.moveType == "move")
+                        {
+                            Move mv = nextMoveSecond.move;
 
-                        myPiece2 = pa.piece;
-                        myCoords2 = pa.coords;
-                    }
+                            myPiece2 = mv.p;
+                            myCoords2 = mv.coords;
+                        }
+                        else
+                        {
+                            PieceAbility pa = nextMoveSecond.ability;
 
-                    if (moveSafe == true)
-                    {
+                            myPiece2 = pa.piece;
+                            myCoords2 = pa.coords;
+                        }
+
+
                         foreach (Piece oppPiece in allPiecesOpp)
                         {
                             if (oppPiece.position.x == myCoords2.x && oppPiece.position.y == myCoords2.y)
@@ -765,65 +783,63 @@ public class BattleBot : BotTemplate
                                 movePoints += oppPiece.points / layer2CaptureDampener;
                             }
                         }
-                    }
 
-                    if (myCoords2.x == oppKingPos.x && myCoords2.y == oppKingPos.y)
-                    {
-                        if (moveSafe == true)
+
+                        if (myCoords2.x == oppKingPos.x && myCoords2.y == oppKingPos.y)
                         {
+
                             movePoints += checkWeight;
-                        }
-                    }
 
-                    if (myCoords2.x == theBattleSquare.x && myCoords2.y == theBattleSquare.y && moveSafe == true)
-                    {
-                        movePoints += battleSquareWeight;
-                    }
-
-                    BoardState cloneState2 = simulateMove(cloneState, nextMoveSecond);
-                    List<NextMove> allMovesThird = getAllPossibleBotMovesAndAbilities(this, cloneState2, this.color);
-                    BoardState savedBs = this.currentBoardState;
-                    this.currentBoardState = cloneState2;
-                    Piece oppKing2 = filterPieces("King", this.opponentPieces)[0];
-
-                    foreach (NextMove nextMoveThird in allMovesThird)
-                    {
-                        Piece piece;
-                        coords coords;
-                        string moveType = nextMoveThird.moveType;
-
-                        if (moveType == "move")
-                        {
-                            Move mv = nextMoveThird.move;
-
-                            piece = mv.p;
-                            coords = mv.coords;
-                        }
-                        else
-                        {
-                            PieceAbility pa = nextMoveThird.ability;
-
-                            piece = pa.piece;
-                            coords = pa.coords;
                         }
 
-                        if (moveSafe == true)
+                        if (myCoords2.x == theBattleSquare.x && myCoords2.y == theBattleSquare.y)
                         {
+                            movePoints += battleSquareWeight;
+                        }
+
+                        BoardState cloneState2 = simulateMove(cloneState, nextMoveSecond);
+                        List<NextMove> allMovesThird = getAllPossibleBotMovesAndAbilities(this, cloneState2, this.color);
+                        BoardState savedBs = this.currentBoardState;
+                        this.currentBoardState = cloneState2;
+                        Piece oppKing2 = filterPieces("King", this.opponentPieces)[0];
+
+                        foreach (NextMove nextMoveThird in allMovesThird)
+                        {
+                            Piece piece;
+                            coords coords;
+                            string moveType = nextMoveThird.moveType;
+
+                            if (moveType == "move")
+                            {
+                                Move mv = nextMoveThird.move;
+
+                                piece = mv.p;
+                                coords = mv.coords;
+                            }
+                            else
+                            {
+                                PieceAbility pa = nextMoveThird.ability;
+
+                                piece = pa.piece;
+                                coords = pa.coords;
+                            }
+
+
                             if (oppKing2 is null)
                             {
                                 movePoints += 1000;
                             }
+
+
+                            if (coords.x == theBattleSquare.x && coords.y == theBattleSquare.y)
+                            {
+                                movePoints += battleSquareWeight - 1;
+                            }
                         }
 
-                        if (coords.x == theBattleSquare.x && coords.y == theBattleSquare.y)
-                        {
-                            movePoints += battleSquareWeight - 1;
-                        }
+                        this.currentBoardState = savedBs;
                     }
-
-                    this.currentBoardState = savedBs;
                 }
-
                 int newNumSquaresWon = populateBattleSquares(cloneState);
                 //movePoints += newNumSquaresWon - squaresWon; //This could be the problem
 

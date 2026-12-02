@@ -52,7 +52,7 @@ public class botMaster : MonoBehaviour
         nonResettables.logMatch = false;
         nonResettables.ruleset = "Wacky";
         nonResettables.postElo = true;
-        timeForPenalty = 5000; //This is in milliseconds.
+        timeForPenalty = 20000; //This is in milliseconds.
 
         if (nonResettables.isBotTournament && !nonResettables.isDuos)
         {

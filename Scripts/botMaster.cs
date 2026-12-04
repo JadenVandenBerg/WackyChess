@@ -33,7 +33,7 @@ public class botMaster : MonoBehaviour
     static string SEASON_NAME;
 
     BotGameStatus bgs = new BotGameStatus();
-    float waitTime = 0.8f;
+    float waitTime = 1.5f;
 
     IEnumerator Start()
     {
@@ -46,8 +46,8 @@ public class botMaster : MonoBehaviour
 
         nonResettables.isBotTournament = false;
         //SEASON_NAME = "ACC_SEASON4";
-        waitTime = 0f;
-        nonResettables.playAudio = false;
+        waitTime = 1f;
+        nonResettables.playAudio = true;
         nonResettables.logMatch = true;
         nonResettables.ruleset = "Wacky";
         nonResettables.postElo = true;
@@ -203,8 +203,8 @@ public class botMaster : MonoBehaviour
             if (!nonResettables.isBotTournament)
             {
                 //Replace these with your bots if it is a tournament
-                botWhite = new Both(1);
-                botBlack = new OneMoveBot(-1);
+                botWhite = new FarsightedBot(1);
+                botBlack = new Egbot(-1);
                 // For WCSingle
                 /*
                 int rand = globalDefs.globalRand.Next(1, 3);
@@ -816,6 +816,14 @@ public class botMaster : MonoBehaviour
                     audio.Stop();
                 }
                 foreach (int note in Bothoven.bhNotesToPlay)
+                {
+                    bothovenAudio[note].Play();
+                }
+            }
+
+            if (currentBot.name == "Bots Limited")
+            {
+                foreach (int note in BotsLimited.bhNotesToPlay)
                 {
                     bothovenAudio[note].Play();
                 }

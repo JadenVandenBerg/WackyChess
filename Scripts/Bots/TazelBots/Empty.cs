@@ -25,6 +25,8 @@ public class Empty : BotTemplate
     {
         turn += 1;
         List<NextMove> validMoves = new List<NextMove>();
+        List<NextMove> allMoves = getAllPossibleBotMovesAndAbilities(this, this.currentBoardState, this.color);
+
         //Initialize for later
 
         //Pick a random move from our list of tied moves

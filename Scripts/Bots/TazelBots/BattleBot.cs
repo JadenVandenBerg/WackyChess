@@ -13,12 +13,18 @@ public class BattleSquare
     public float leastPoints;
 }
 
+public class Hit
+{
+    public Piece piece;
+    public double points;
+}
+
 public class BattleBot : BotTemplate
 {
     int turn = 0;
     const int checkWeight = 25;
     const int battleSquareWeight = 5;
-    const double layer2CaptureDampener = 2.5;
+    const double layer2CaptureDampener = 0.75;
     const string debugMap = "disabled";
     List<BattleSquare> battleSquares = new List<BattleSquare>();
     List<Piece> endageredPieces = new List<Piece>();
@@ -41,6 +47,7 @@ public class BattleBot : BotTemplate
     //Battle squares
     // Defusers
     // Better checkmating
+    //Won't kill king cuz its not safe!?
 
     public BattleBot(int botColor)
     {
@@ -380,7 +387,7 @@ public class BattleBot : BotTemplate
 
                     if (badPiece is null)
                     {
-                        gameData.helper.addBotMessage("Crash dodged");
+                        //gameData.helper.addBotMessage("Crash dodged");
                         cull = true;
                     }
                     if (coords.x == badCoords.x && coords.y == badCoords.y && cull == false)
@@ -598,8 +605,9 @@ public class BattleBot : BotTemplate
 
         if (validMoves.Count == 0)
         {
-            //Setup up for next cases
+            //Setup
             List<coords> dangerSquares = new List<coords>();
+            List<Hit> hitlist = new List<Hit>();
             //bool inCheck = false;
             List<NextMove> allMovesOpp = getAllPossibleBotMovesAndAbilities(this, this.currentBoardState, this.color * -1);
             List<Piece> allPieces = BotHelperFunctions.getPiecesOnBoardState(this.currentBoardState, this.color);
@@ -748,10 +756,10 @@ public class BattleBot : BotTemplate
                         }
                     }
 
+                    BoardState oppCloneState = simulateMove(this.currentBoardState, oppMove);
+                    List<Piece> allPieces2 = BotHelperFunctions.getPiecesOnBoardState(oppCloneState, this.color);
                     if (endagered == false)
                     {
-                        BoardState oppCloneState = simulateMove(this.currentBoardState, oppMove);
-                        List<Piece> allPieces2 = BotHelperFunctions.getPiecesOnBoardState(oppCloneState, this.color);
                         bool chilling = false;
                         foreach (Piece piece2 in allPieces2)
                         {
@@ -768,6 +776,40 @@ public class BattleBot : BotTemplate
                             {
                                 inCheck = true;
                             }*/
+                        }
+                    }
+
+                    List<NextMove> allMovesOppPrep = getAllPossibleBotMovesAndAbilities(this, this.currentBoardState, this.color * -1);
+
+                    foreach (NextMove nextMoveOppPrep in allMovesOppPrep)
+                    {
+
+                        coords oppCoordsD2;
+                        Piece oppPieceD2;
+
+                        if (nextMoveOppPrep.moveType == "move")
+                        {
+                            oppPieceD2 = nextMoveOppPrep.move.p;
+                            oppCoordsD2 = nextMoveOppPrep.move.coords;
+                        }
+                        else
+                        {
+                            oppPieceD2 = nextMoveOppPrep.ability.piece;
+                            oppCoordsD2 = nextMoveOppPrep.ability.coords;
+                        }
+
+                        foreach (Piece myPiecePrep in allPieces2)
+                        {
+                            coords pos = myPiecePrep.position;
+                            if (oppCoordsD2.x == pos.x && oppCoordsD2.y == pos.y)
+                            {
+                                Hit hit = new Hit();
+                                hit.piece = oppPieceD2;
+                                hit.points = myPiecePrep.points;
+                                hitlist.Add(hit);
+                            }
+                            //Add explosive support
+                            //Make the bot check the hitlist while evaluating its move.
                         }
                     }
                 }
@@ -855,6 +897,16 @@ public class BattleBot : BotTemplate
                     {
                         movePoints += oppPiece.points * 5; //This serves to double points for capping rn
                     }
+                    foreach (Hit hit in hitlist)
+                    {
+                        if (oppPiece.name == hit.piece.name)
+                        {
+                            if (oppPiece.position.x == hit.piece.position.x && oppPiece.position.y == hit.piece.position.y)
+                            {
+                                movePoints += hit.points;
+                            }
+                        }
+                    }
                 }
 
                 if (HelperFunctions.checkState(myPiece, PieceState.Dematerialized) && nextMove.moveType != "move")
@@ -873,6 +925,16 @@ public class BattleBot : BotTemplate
                     {
                         if (battleSquares[i].points > 0 && battleSquares[i].numPieces > 0)
                         {
+                            for (int k = -1; k < 2; k++)
+                            {
+                                for (int j = -1; j < 2; j++)
+                                {
+                                    if (oppKingPosPre.x + k == myCoords.x && oppKingPosPre.y + j == myCoords.y)
+                                    {
+                                        movePoints += checkWeight * battleSquareWeight;
+                                    }
+                                }
+                            }
                             if (theBattleSquare.x == myCoords.x && theBattleSquare.y == myCoords.y)
                             {
                                 theBattleSquare = new coords(0, 0);
@@ -898,16 +960,14 @@ public class BattleBot : BotTemplate
                 Piece oppKing = filterPieces("King", this.opponentPieces)[0];
                 coords oppKingPos = oppKing.position;
 
-                if (oppKing is null)
+                if (isolatedGetKing(cloneState, this.color * -1) is null)
                 {
                     movePoints += 10000;
                 }
 
                 if (myCoords.x == oppKingPos.x && myCoords.y == oppKingPos.y)
                 {
-
                     movePoints += checkWeight * 2;
-
                 }
 
                 double endageredTotal2 = 0;
@@ -928,6 +988,7 @@ public class BattleBot : BotTemplate
                         oppPiece = nextMoveOpp.ability.piece;
                         oppCoords = nextMoveOpp.ability.coords;
                     }
+
 
                     if (oppPiece.collateralType == 0)
                     {
@@ -1058,7 +1119,7 @@ public class BattleBot : BotTemplate
 
                 movePoints += endageredTotal2 - endageredTotal;
 
-                if (moveSafe == true)
+                //if (moveSafe == true)
                 {
                     foreach (NextMove nextMoveSecond in allMovesSecond)
                     {
@@ -1081,32 +1142,41 @@ public class BattleBot : BotTemplate
                         }
 
 
-                        foreach (Piece oppPiece in allPiecesOpp)
+                        if (moveSafe == true)
                         {
-                            if (oppPiece.position.x == myCoords2.x && oppPiece.position.y == myCoords2.y)
+                            foreach (Piece oppPiece in allPiecesOpp)
                             {
-                                movePoints += oppPiece.points / layer2CaptureDampener;
+                                if (oppPiece.position.x == myCoords2.x && oppPiece.position.y == myCoords2.y)
+                                {
+                                    movePoints += oppPiece.points * layer2CaptureDampener;
+                                }
+                                foreach (Hit hit in hitlist)
+                                {
+                                    if (hit.piece.name == oppPiece.name)
+                                    {
+                                        if (hit.piece.position.x == oppPiece.position.x && hit.piece.position.y == oppPiece.position.y)
+                                        {
+                                            movePoints += hit.points * layer2CaptureDampener;
+                                        }
+                                    }
+                                }
                             }
-                        }
 
+                            if (myCoords2.x == oppKingPos.x && myCoords2.y == oppKingPos.y)
+                            {
+                                movePoints += checkWeight;
+                            }
 
-                        if (myCoords2.x == oppKingPos.x && myCoords2.y == oppKingPos.y)
-                        {
-
-                            movePoints += checkWeight;
-
-                        }
-
-                        if (myCoords2.x == theBattleSquare.x && myCoords2.y == theBattleSquare.y)
-                        {
-                            movePoints += battleSquareWeight;
+                            if (myCoords2.x == theBattleSquare.x && myCoords2.y == theBattleSquare.y)
+                            {
+                                movePoints += battleSquareWeight;
+                            }
                         }
 
                         BoardState cloneState2 = simulateMove(cloneState, nextMoveSecond);
                         List<NextMove> allMovesThird = getAllPossibleBotMovesAndAbilities(this, cloneState2, this.color);
                         BoardState savedBs = this.currentBoardState;
                         this.currentBoardState = cloneState2;
-                        Piece oppKing2 = filterPieces("King", this.opponentPieces)[0];
 
                         foreach (NextMove nextMoveThird in allMovesThird)
                         {
@@ -1129,16 +1199,17 @@ public class BattleBot : BotTemplate
                                 coords = pa.coords;
                             }
 
-
-                            if (oppKing2 is null)
+                            if (moveSafe == true)
                             {
-                                movePoints += 1000;
-                            }
+                                /*if (isolatedGetKing(cloneState2, this.color * -1) is null)
+                                {
+                                    movePoints += 10000;
+                                }*/
 
-
-                            if (coords.x == theBattleSquare.x && coords.y == theBattleSquare.y)
-                            {
-                                movePoints += battleSquareWeight - 1;
+                                if (coords.x == theBattleSquare.x && coords.y == theBattleSquare.y)
+                                {
+                                    movePoints += battleSquareWeight - 1;
+                                }
                             }
                         }
 
@@ -1156,7 +1227,7 @@ public class BattleBot : BotTemplate
                     }
                     bestMove = movePoints;
                     validMoves.Add(nextMove);
-                    gameData.helper.addBotMessage("Move weighted at " + bestMove + " points!");
+                    //gameData.helper.addBotMessage("Move weighted at " + bestMove + " points!");
                 }
             }
         }
@@ -1174,7 +1245,7 @@ public class BattleBot : BotTemplate
         int rndIdx = rand.Next(validMoves.Count);
 
         NextMove move = validMoves[rndIdx];
-        gameData.helper.addBotMessage("Safe is " + checkForSafeMove(this.currentBoardState, move));
+        //gameData.helper.addBotMessage("Safe is " + checkForSafeMove(this.currentBoardState, move));
         //Get the original piece, you can just copy paste this part (ill probably add this to botMaster.cs later)
         if (move.moveType == "move")
         {

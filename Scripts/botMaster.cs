@@ -46,7 +46,7 @@ public class botMaster : MonoBehaviour
         //and replace it with
         //List<string> randomBots = new List<string>{"fsaf", "asd", "asdad", "asdasd", "asdad", "asda", "asdad", "ads"};
 
-        nonResettables.isBotTournament = true;
+        nonResettables.isBotTournament = false;
         nonResettables.isDuos = false;
         //SEASON_NAME = "WCDuos_SEASON1";
         nonResettables.playAudio = false;
@@ -137,7 +137,7 @@ public class botMaster : MonoBehaviour
                     Bots.AmazeingBot,
                     Bots.NegativeOneMoveBot,
                 };
-                
+
                 List<string> div7 = new List<string>
                 {
                     Bots.MarchingBot,
@@ -1040,6 +1040,14 @@ public class botMaster : MonoBehaviour
                     audio.Stop();
                 }
                 foreach (int note in Bothoven.bhNotesToPlay)
+                {
+                    bothovenAudio[note].Play();
+                }
+            }
+
+            if (currentBot.name == "Bots Limited")
+            {
+                foreach (int note in BotsLimited.bhNotesToPlay)
                 {
                     bothovenAudio[note].Play();
                 }

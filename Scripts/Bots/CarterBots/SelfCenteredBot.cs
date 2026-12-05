@@ -12,7 +12,7 @@ public class SelfCenteredBot : BotTemplate
 	{
 		color = botColor;
 		pieces = new List<Piece>();
-		name = "Self Centered Bot";
+		name = "Self Absorbed Bot";
 		choosePieces();
 	}
 

@@ -46,6 +46,8 @@ public static class gameData
     public static List<String> panelCodes { get; set; } = new List<String>();
     public static BotTemplate botWhite { get; set; } = null;
     public static BotTemplate botBlack { get; set; } = null;
+    public static BotTeam teamWhite { get; set; } = null;
+    public static BotTeam teamBlack { get; set; } = null;
     public static bool isBotMatch { get; set; } = false;
     public static HelperFunctions helper { get; set; } = null;
     public static NextMove lastBotMove { get; set; } = null;
@@ -110,6 +112,7 @@ public static class nonResettables
     public static bool debug_highlight { get; set; } = false;
     public static bool playAudio { get; set; } = false;
     public static bool postElo { get; set; } = false;
+    public static float waitTime { get; set; } = 0f;
 
     public static void calculateElo(Bot botA, Bot botB, string winner)
     {
@@ -204,6 +207,7 @@ public static class nonResettables
                 "Egbot",
                 "TenXRandomBot",
                 "Coinbot",
+                "BotsAndLadders",
             });
         }
 
@@ -257,22 +261,21 @@ public static class nonResettables
         return result;
     }
 
-    public static int getTeamElo(BotTeam team)
+    public static int getTeamElo(BotTeam team, List<Bot> bots)
     {
-        string path = @"C:\Users\Jay\Projects\WC_React\wc_react\public\data.json";
+        Type typeA = Type.GetType(team.botA + ", Assembly-CSharp");
+        Type typeB = Type.GetType(team.botB + ", Assembly-CSharp");
 
-        List<Bot> bots = JsonConvert.DeserializeObject<List<Bot>>(File.ReadAllText(path));
+        BotTemplate botA = (BotTemplate)Activator.CreateInstance(typeA, 1);
+        BotTemplate botB = (BotTemplate)Activator.CreateInstance(typeB, 1);
 
-        string botAName = team.botA;
-        string botBName = team.botB;
+        string botAName = fixBotName(botA.name);
+        string botBName = fixBotName(botB.name);
 
-        botAName = fixBotName(botAName);
-        botBName = fixBotName(botBName);
+        Bot botAData = bots.First(b => b.Name == botAName);
+        Bot botBData = bots.First(b => b.Name == botBName);
 
-        Bot botA = bots.First(b => b.Name == botAName);
-        Bot botB = bots.First(b => b.Name == botBName);
-
-        return (int) ((botA.Elo + botB.Elo) / 2);
+        return (int)((botAData.Elo + botBData.Elo) / 2);
     }
 
     public static void postBotMatch(string botAName, string botBName, string winner)
@@ -309,6 +312,98 @@ public static class nonResettables
         }
 
         File.WriteAllText(path,JsonConvert.SerializeObject(bots, Formatting.Indented));
+    }
+
+    public static void postBotMatchDuos(BotTeam teamA, BotTeam teamB, string winner)
+    {
+        string path = @"C:\Users\Jay\Projects\WC_React\wc_react\public\duosData.json";
+
+        List<Bot> bots = JsonConvert.DeserializeObject<List<Bot>>(File.ReadAllText(path));
+
+        string botA1Name = fixBotName(teamA.botAInstance.name);
+        string botA2Name = fixBotName(teamA.botBInstance.name);
+        string botB1Name = fixBotName(teamB.botAInstance.name);
+        string botB2Name = fixBotName(teamB.botBInstance.name);
+
+        Bot botA1 = bots.First(b => b.Name == botA1Name);
+        Bot botA2 = bots.First(b => b.Name == botA2Name);
+        Bot botB1 = bots.First(b => b.Name == botB1Name);
+        Bot botB2 = bots.First(b => b.Name == botB2Name);
+
+        int teamAElo = (botA1.Elo + botA2.Elo) / 2;
+        int teamBElo = (botB1.Elo + botB2.Elo) / 2;
+
+        Debug.Log(botA1Name + " & " + botA2Name + " (" + teamAElo + ") : " + botB1Name + " & " + botB2Name + " (" + teamBElo + ")");
+
+        double expectedScoreA = 1.0 / (1.0 + Math.Pow(10, (teamBElo - teamAElo) / 400.0));
+
+        double scoreA;
+
+        if (string.IsNullOrEmpty(winner))
+        {
+            scoreA = 0.5;
+        }
+        else
+        {
+            string[] winningBots = winner.Split('&');
+
+            string winnerBotA = fixBotName(winningBots[0].Trim());
+            string winnerBotB = fixBotName(winningBots[1].Trim());
+
+            if ((winnerBotA == botA1Name && winnerBotB == botA2Name) || (winnerBotA == botA2Name && winnerBotB == botA1Name))
+            {
+                scoreA = 1;
+            }
+            else
+            {
+                scoreA = 0;
+            }
+        }
+
+        int delta = (int)Math.Round(64 * (scoreA - expectedScoreA));
+
+        botA1.Elo += delta;
+        botA2.Elo += delta;
+
+        botB1.Elo -= delta;
+        botB2.Elo -= delta;
+
+        botA1.PeakElo = Math.Max(botA1.PeakElo, botA1.Elo);
+        botA2.PeakElo = Math.Max(botA2.PeakElo, botA2.Elo);
+        botB1.PeakElo = Math.Max(botB1.PeakElo, botB1.Elo);
+        botB2.PeakElo = Math.Max(botB2.PeakElo, botB2.Elo);
+
+        botA1.MinElo = Math.Min(botA1.MinElo, botA1.Elo);
+        botA2.MinElo = Math.Min(botA2.MinElo, botA2.Elo);
+        botB1.MinElo = Math.Min(botB1.MinElo, botB1.Elo);
+        botB2.MinElo = Math.Min(botB2.MinElo, botB2.Elo);
+
+        if (scoreA == 0.5)
+        {
+            botA1.DrawsTotal++;
+            botA2.DrawsTotal++;
+            botB1.DrawsTotal++;
+            botB2.DrawsTotal++;
+        }
+        else if (scoreA == 1)
+        {
+            botA1.WinsTotal++;
+            botA2.WinsTotal++;
+            botB1.LossesTotal++;
+            botB2.LossesTotal++;
+        }
+        else
+        {
+            botB1.WinsTotal++;
+            botB2.WinsTotal++;
+            botA1.LossesTotal++;
+            botA2.LossesTotal++;
+        }
+
+        Debug.Log("Team A Elo change: " + delta);
+        Debug.Log("Team B Elo change: " + -delta);
+
+        File.WriteAllText(path, JsonConvert.SerializeObject(bots, Formatting.Indented));
     }
 }
 
@@ -376,6 +471,15 @@ public static class Bots
     public const string BotThatDoesStuff = "BotThatDoesStuff";
     public const string AmazeingBot = "AmazeingBot";
     public const string ColinMcBot = "ColinMcBot";
+
+    public const string Egbot = "Egbot";
+    public const string Bottom = "Bottom";
+    public const string Both = "Both";
+    public const string InequalityBot = "InequalityBot";
+    public const string NearsightedBot = "NearsightedBot";
+    public const string SelfAbsorbedBot = "SelfCenteredBot";
+    public const string Coinbot = "Coinbot";
+    public const string Botgrabber = "Botgrabber";
 }
 
 public static class globalDefs
@@ -432,7 +536,7 @@ public class BotTeam
     public string botA;
     public string botB;
 
-    public int turn = 0;
+    public int turn = 1;
     public int teamStartingElo;
     public int teamElo;
 
@@ -455,40 +559,51 @@ public class BotTournamentDuos
 
     public List<BotTeam> teams = new List<BotTeam>();
 
-    //TODO add division splitting
-    public BotTournamentDuos(List<string> bots, int startingRound = 1, int startingMatch = 1)
+    public BotTournamentDuos(List<BotTeam> teams, int startingRound = 1, int startingMatch = 1)
     {
-        while (bots.Count > 0)
+        this.teams = teams;
+
+        string path = @"C:\Users\Jay\Projects\WC_React\wc_react\public\duosData.json";
+        List<Bot> bots = JsonConvert.DeserializeObject<List<Bot>>(File.ReadAllText(path));
+
+        Dictionary<BotTeam, int> teamElos = new Dictionary<BotTeam, int>();
+
+        foreach (BotTeam team in this.teams)
         {
-            string botA = bots[globalDefs.globalRand.Next(bots.Count)];
-            bots.Remove(botA);
-
-            string botB = bots[globalDefs.globalRand.Next(bots.Count)];
-            bots.Remove(botB);
-
-            BotTeam bt = new BotTeam(botA, botB);
-
-            bt.teamStartingElo = nonResettables.getTeamElo(bt);
-            bt.teamElo = bt.teamStartingElo;
-
-            teams.Add(bt);
+            teamElos.Add(team, nonResettables.getTeamElo(team, bots));
         }
+
+        this.teams.Sort((teamA, teamB) => teamElos[teamB].CompareTo(teamElos[teamA]));
 
         round = startingRound;
         match = startingMatch;
+        division = 0;
     }
 
     public (BotTeam teamWhite, BotTeam teamBlack) nextGame()
     {
         if (round > 7)
         {
-            return (null, null);
+            division++;
+
+            if (division * 8 >= teams.Count)
+            {
+                return (null, null);
+            }
+
+            round = 1;
+            match = 1;
         }
+
         var (botOne_, botTwo_) = botTournamentMatches[round - 1][match - 1];
-        BotTeam botOne = teams[botOne_ - 1];
-        BotTeam botTwo = teams[botTwo_ - 1];
+
+        int divisionStart = division * 8;
+
+        BotTeam botOne = teams[divisionStart + botOne_ - 1];
+        BotTeam botTwo = teams[divisionStart + botTwo_ - 1];
 
         match++;
+
         if (match > 4)
         {
             match = 1;

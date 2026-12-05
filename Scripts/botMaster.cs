@@ -28,12 +28,14 @@ public class botMaster : MonoBehaviour
 
     BotTemplate botWhite;
     BotTemplate botBlack;
-    bool started = true;
+
+    BotTeam teamWhite;
+    BotTeam teamBlack;
+    bool started = false;
 
     static string SEASON_NAME;
 
     BotGameStatus bgs = new BotGameStatus();
-    float waitTime = 0.8f;
 
     IEnumerator Start()
     {
@@ -46,8 +48,7 @@ public class botMaster : MonoBehaviour
 
         nonResettables.isBotTournament = true;
         nonResettables.isDuos = false;
-        //SEASON_NAME = "WCTourney_S5";
-        waitTime = 0;
+        //SEASON_NAME = "WCDuos_SEASON1";
         nonResettables.playAudio = false;
         nonResettables.logMatch = false;
         nonResettables.ruleset = "Wacky";
@@ -60,8 +61,7 @@ public class botMaster : MonoBehaviour
             {
                 List<string> forceNames = new List<string>
                 {
-                    "Egbot",
-                    "Coinbot"
+                    "BotsAndLadders"
                 };
 
                 List<string> randomBots = nonResettables.getXRandomBots(forceNames, "Jaden", 8);
@@ -69,84 +69,96 @@ public class botMaster : MonoBehaviour
                 List<string> div1 = new List<string>
                 {
                     Bots.BottusMaximus,
-                    Bots.SavageBeastBot,
+                    Bots.Bloodbot,
                     Bots.G2EBot,
-                    Bots.Abilibot,
-                    Bots.ChristopherColumbot,
-                    Bots.AssassinBot,
-                    Bots.Botfish,
                     Bots.ShieldBot,
+                    Bots.ChristopherColumbot,
+                    Bots.RestrictorBot,
+                    Bots.BOTential,
+                    Bots.SavageBeastBot,
                 };
 
                 List<string> div2 = new List<string>
                 {
-                    Bots.AggroBot,
-                    Bots.AmazeingBot,
-                    Bots.MarchingBot,
-                    Bots.BotRoss,
-                    Bots.AdventurousKingBot,
-                    Bots.Bloodbot,
-                    Bots.RestrictorBot,
-                    Bots.BOTential,
+                    Bots.ThinkingBot,
+                    Bots.OnePointFiveMoveBot,
+                    Bots.BotWithAClock,
+                    Bots.TwoMoveBot,
+                    Bots.EqualityBot,
+                    Bots.BlindAsABot,
+                    Bots.FiveXRandomBot,
+                    Bots.Bothoven,
                 };
 
                 List<string> div3 = new List<string>
                 {
-                    Bots.BotsUnited,
-                    Bots.BotThatDoesStuff,
-                    Bots.WeightingBot,
-                    Bots.Bot618,
+                    Bots.Abilibot,
+                    Bots.AssassinBot,
+                    Bots.MarchingBot,
+                    Bots.AggroBot,
+                    Bots.Botfish,
+                    Bots.BotRoss,
+                    Bots.AdventurousKingBot,
                     Bots.AmazeingBot,
-                    Bots.BerserkerBot,
-                    Bots.VirusBot,
-                    Bots.SicklyBotChild,
                 };
 
                 List<string> div4 = new List<string>
                 {
+                    Bots.Bottom,
+                    Bots.LaserBot,
+                    Bots.BotDefender,
+                    Bots.Abilibot,
+                    Bots.ShieldBot,
+                    Bots.FiveXRandomBot,
+                    Bots.CountingBot,
                     Bots.NegativeOneMoveBot,
-                    Bots.PawnBot,
-                    Bots.HitmanBot,
-                    Bots.OnePieceRandomBot,
-                    Bots.GamblingBot,
-                    Bots.MigratingBot,
-                    Bots.LazyBot,
-                    Bots.RestrictorBot,
                 };
 
                 List<string> div5 = new List<string>
                 {
-                    Bots.BalanceBot,
-                    Bots.BotWithAPlot,
-                    Bots.BotDefender,
-                    Bots.EqualityBot,
-                    Bots.Bothoven,
-                    Bots.CountingBot,
-                    Bots.SpeedrunnerBot,
+                    Bots.BotsUnited,
+                    Bots.OneMoveBot,
                     Bots.RandomBot,
+                    Bots.BotRoss,
+                    Bots.Bothoven,
+                    Bots.Lobotomy,
+                    Bots.AdventurousKingBot,
+                    Bots.IdiotBot,
                 };
 
                 List<string> div6 = new List<string>
                 {
-                    Bots.ShieldBot,
+                    Bots.CountingBot,
+                    Bots.SavageBeastBot,
+                    Bots.BotDefender,
+                    Bots.Bothoven,
                     Bots.BOTential,
                     Bots.FiveXRandomBot,
-                    Bots.BotRoss,
-                    Bots.AdventurousKingBot,
-                    Bots.MarchingBot,
-                    Bots.Lobotomy,
-                    Bots.IdiotBot,
+                    Bots.AmazeingBot,
+                    Bots.NegativeOneMoveBot,
                 };
                 
                 List<string> div7 = new List<string>
                 {
-                    Bots.BotDefender,
-                    Bots.Bothoven,
-                    Bots.BOTential,
+                    Bots.MarchingBot,
+                    Bots.SpeedrunnerBot,
+                    Bots.ShieldBot,
                     Bots.AdventurousKingBot,
-                    Bots.BotRoss,
+                    Bots.SicklyBotChild,
                     Bots.IdiotBot,
+                    Bots.Lobotomy,
+                    Bots.BotRoss,
+                };
+
+                List<string> div8 = new List<string>
+                {
+                    Bots.FiveXRandomBot,
                     Bots.RandomBot,
+                    Bots.AdventurousKingBot,
+                    Bots.NegativeOneMoveBot,
+                    Bots.IdiotBot,
+                    Bots.Bothoven,
+                    Bots.BotRoss,
                     Bots.Lobotomy,
                 };
 
@@ -180,7 +192,10 @@ public class botMaster : MonoBehaviour
                 //nonResettables.botTournament = new BotTournament(div6[0], div6[1], div6[2], div6[3], div6[4], div6[5], div6[6], div6[7], false);
 
                 //Div 7
-                //nonResettables.botTournament = new BotTournament(div7[0], div7[1], div7[2], div7[3], div7[4], div7[5], div7[6], div7[7], false);
+                //nonResettables.botTournament = new BotTournament(div7[0], div7[1], div7[2], div7[3], div7[4], div7[5], div7[6], div7[7], false, 7, 4);
+
+                //Div 8
+                //nonResettables.botTournament = new BotTournament(div8[0], div8[1], div8[2], div8[3], div8[4], div8[5], div8[6], div8[7], false);
             }
 
             var bots = nonResettables.botTournament.nextGame();
@@ -211,8 +226,76 @@ public class botMaster : MonoBehaviour
         {
             if (nonResettables.botTournamentDuos == null)
             {
-                nonResettables.botTournamentDuos = new BotTournamentDuos(nonResettables.getXRandomBots(null, "Jaden", 16));
+                List<BotTeam> teams = new List<BotTeam> {
+                    new BotTeam(Bots.BotDefender, Bots.FiveXRandomBot)
+                    , new BotTeam(Bots.OnePointFiveMoveBot, Bots.BOTential)
+                    , new BotTeam(Bots.AmazeingBot, Bots.VirusBot)
+                    , new BotTeam(Bots.BotWithAPlot, Bots. MigratingBot)
+                    , new BotTeam(Bots.BottusMaximus, Bots. SicklyBotChild)
+                    , new BotTeam(Bots.NegativeOneMoveBot, Bots.RandomBot)
+                    , new BotTeam(Bots.CountingBot, Bots.BalanceBot)
+                    , new BotTeam(Bots.MarchingBot, Bots.GamblingBot)
+                    , new BotTeam(Bots.ThinkingBotII, Bots.NearsightedBot)
+                    , new BotTeam(Bots.TwoMoveBot, Bots.BotniaAndHerzebotvina)
+                    , new BotTeam(Bots.ThinkingBot, Bots.YOLOBot)
+                    , new BotTeam(Bots.BerserkerBot, Bots.Abilibot)
+                    , new BotTeam(Bots.Lobotomy, Bots.EqualityBot)
+                    , new BotTeam(Bots.MercenaryBot, Bots.BotByTheBook)
+                    , new BotTeam(Bots.Bloodbot, Bots.Egbot)
+                    , new BotTeam(Bots.LazyBot, Bots.IdiotBot)
+                    , new BotTeam(Bots.BotsUnited, Bots.OnePieceRandomBot)
+                    , new BotTeam(Bots.AssassinBot, Bots.AggroBot)
+                    , new BotTeam(Bots.SavageBeastBot, Bots.Bottom)
+                    , new BotTeam(Bots.HitmanBot, Bots.BotRoss)
+                    , new BotTeam(Bots.Botfish, Bots.Coinbot)
+                    , new BotTeam(Bots.Botgrabber, Bots.AdventurousKingBot)
+                    , new BotTeam(Bots.InequalityBot, Bots.SelfAbsorbedBot)
+                    , new BotTeam(Bots.OneMoveBot, Bots.BotThatDoesStuff)
+                    , new BotTeam(Bots.BlindAsABot, Bots.LaserBot)
+                    , new BotTeam(Bots.WeightingBot, Bots.Botkrieg)
+                    , new BotTeam(Bots.ChristopherColumbot, Bots.SpeedrunnerBot)
+                    , new BotTeam(Bots.BotWithAClock, Bots.ColinMcBot)
+                    , new BotTeam(Bots.G2EBot, Bots.PawnBot)
+                    , new BotTeam(Bots.ShieldBot, Bots.Bothoven)
+                    , new BotTeam(Bots.RestrictorBot, Bots.Both)
+                    , new BotTeam(Bots.Bot618, Bots.KamikazeBot)
+                };
+                nonResettables.botTournamentDuos = new BotTournamentDuos(teams);
             }
+
+            var bots = nonResettables.botTournamentDuos.nextGame();
+
+            if (bots.teamWhite == null)
+            {
+                gameOver = true;
+                yield break;
+            }
+
+            Type botWhiteTypeA = Type.GetType(bots.teamWhite.botA + ", Assembly-CSharp");
+            Type botWhiteTypeB = Type.GetType(bots.teamWhite.botB + ", Assembly-CSharp");
+            Type botBlackTypeA = Type.GetType(bots.teamBlack.botA + ", Assembly-CSharp");
+            Type botBlackTypeB = Type.GetType(bots.teamBlack.botB + ", Assembly-CSharp");
+
+            if (botWhiteTypeA == null || botBlackTypeA == null || botWhiteTypeB == null || botBlackTypeB == null)
+            {
+                gameOver = true;
+                yield break;
+            }
+
+            if (!gameOver)
+            {
+                bots.teamWhite.botAInstance = (BotTemplate)Activator.CreateInstance(botWhiteTypeA, 1);
+                bots.teamWhite.botBInstance = (BotTemplate)Activator.CreateInstance(botWhiteTypeB, 1);
+
+                bots.teamBlack.botAInstance = (BotTemplate)Activator.CreateInstance(botBlackTypeA, -1);
+                bots.teamBlack.botBInstance = (BotTemplate)Activator.CreateInstance(botBlackTypeB, -1);
+            }
+
+            teamWhite = bots.teamWhite;
+            teamBlack = bots.teamBlack;
+
+            botWhite = bots.teamWhite.botAInstance;
+            botBlack = bots.teamBlack.botAInstance;
         }
 
         if (!gameOver)
@@ -224,34 +307,57 @@ public class botMaster : MonoBehaviour
             if (!nonResettables.isBotTournament)
             {
                 //Replace these with your bots if it is a tournament
-                botWhite = new Egbot(1);
-                botBlack = new BotniaAndHerzebotvina(-1);
+                botWhite = new BotsAndLadders(1);
+                botBlack = new RandomBot(-1);
                 // For WCSingle
                 /*
                 int rand = globalDefs.globalRand.Next(1, 3);
                 if (rand == 1)
                 {
-                    botWhite = new Botkrieg(1);
-                    botBlack = new ThinkingBot(-1);
+                    botWhite = new Egbot(1);
+                    botBlack = new MercenaryBot(-1);
                 }
                 else
                 {
-                    botWhite = new ThinkingBot(1);
-                    botBlack = new Botkrieg(-1);
+                    botWhite = new MercenaryBot(1);
+                    botBlack = new Egbot(-1);
                 }
                 */
             }
 
-            gameData.botWhite = botWhite;
-            gameData.botBlack = botBlack;
+            if ((nonResettables.isBotTournament && !nonResettables.isDuos) || !nonResettables.isBotTournament)
+            {
+                gameData.botWhite = botWhite;
+                gameData.botBlack = botBlack;
+            }
+            else if (nonResettables.isBotTournament && nonResettables.isDuos)
+            {
+                gameData.botWhite = teamWhite.botAInstance;
+                gameData.botBlack = teamBlack.botAInstance;
+            }
+
+            gameData.teamBlack = teamBlack;
+            gameData.teamWhite = teamWhite;
 
             helper.panel.Initialize();
+
             gameData.helper = helper;
 
-            bgs.white = botWhite.name;
-            bgs.black = botBlack.name;
+            if ((nonResettables.isBotTournament && !nonResettables.isDuos) || !nonResettables.isBotTournament)
+            {
+                bgs.white = botWhite.name;
+                bgs.black = botBlack.name;
+            }
+            else if (nonResettables.isBotTournament && nonResettables.isDuos)
+            {
+                bgs.white = teamWhite.botAInstance + " & " + teamWhite.botBInstance;
+                bgs.black = teamBlack.botAInstance + " & " + teamBlack.botBInstance;
+            }
 
             gameData.boardGrid = HelperFunctions.initBoardGrid();
+
+            botWhite.choosePieces_();
+            botBlack.choosePieces_();
 
             List<Piece> botWhitePawns;
             List<Piece> botWhiteRooks;
@@ -657,7 +763,14 @@ public class botMaster : MonoBehaviour
             botWhite.king = gameData.whiteKing;
             botBlack.king = gameData.blackKing;
 
-            botWhite.currentBoardState.refresh(convertBoardGrid(gameData.boardGrid));
+            if (!nonResettables.isDuos)
+            {
+                botWhite.currentBoardState.refresh(convertBoardGrid(gameData.boardGrid));
+            }
+            else
+            {
+                teamWhite.botAInstance.currentBoardState.refresh(convertBoardGrid(gameData.boardGrid));
+            }
 
             gameData.startingBoardState = copyBoardState(botWhite.currentBoardState);
 
@@ -704,6 +817,18 @@ public class botMaster : MonoBehaviour
 
     void Update()
     {
+        if (Input.GetKeyDown(KeyCode.UpArrow))
+        {
+            Debug.LogWarning("Increasing Movement Speed");
+            increaseMoveSpeed();
+        }
+
+        if (Input.GetKeyDown(KeyCode.DownArrow))
+        {
+            Debug.LogWarning("Decreasing Movement Speed");
+            decreaseMoveSpeed();
+        }
+
         if (!isTurn || !started || gameOver) return;
 
         isTurn = false;
@@ -720,12 +845,44 @@ public class botMaster : MonoBehaviour
         botBlack.currentBoardState = copyBoardState(botBlack.currentBoardState);
     }
 
+    public static void resetDuosBoardStates(BotTeam botTeamWhite, BotTeam botTeamBlack)
+    {
+        botTeamWhite.botAInstance.currentBoardState.refresh(convertBoardGrid(gameData.boardGrid));
+        botTeamBlack.botAInstance.currentBoardState.refresh(convertBoardGrid(gameData.boardGrid));
+
+        botTeamWhite.botAInstance.currentBoardState = copyBoardState(botTeamWhite.botAInstance.currentBoardState);
+        botTeamBlack.botAInstance.currentBoardState = copyBoardState(botTeamBlack.botAInstance.currentBoardState);
+
+        botTeamWhite.botBInstance.currentBoardState.refresh(convertBoardGrid(gameData.boardGrid));
+        botTeamBlack.botBInstance.currentBoardState.refresh(convertBoardGrid(gameData.boardGrid));
+
+        botTeamWhite.botBInstance.currentBoardState = copyBoardState(botTeamWhite.botBInstance.currentBoardState);
+        botTeamBlack.botBInstance.currentBoardState = copyBoardState(botTeamBlack.botBInstance.currentBoardState);
+    }
+
     IEnumerator BotTurn()
     {
-        resetBotPieces(botWhite);
-        resetBotPieces(botBlack);
+        yield return null;
 
-        resetBoardStates(botWhite, botBlack);
+        if (!nonResettables.isDuos)
+        {
+            resetBotPieces(botWhite);
+            resetBotPieces(botBlack);
+
+            resetBoardStates(botWhite, botBlack);
+        }
+        else
+        {
+
+            resetBotPieces(teamWhite.botAInstance);
+            resetBotPieces(teamWhite.botBInstance);
+            resetBotPieces(teamBlack.botAInstance);
+            resetBotPieces(teamBlack.botBInstance);
+            resetDuosBoardStates(teamWhite, teamBlack);
+
+            gameData.teamBlack = teamBlack;
+            gameData.teamWhite = teamWhite;
+        }
 
         BotTemplate currentBot;
         bool valid;
@@ -734,15 +891,54 @@ public class botMaster : MonoBehaviour
         coords moveCoords = new coords(-1, -1);
         long watchMS = 0;
 
-        if (turn == 1)
+        yield return null;
+
+        if (!nonResettables.isDuos)
         {
-            bgs.numTurns++;
-            currentBot = botWhite;
+            if (turn == 1)
+            {
+                bgs.numTurns++;
+                currentBot = botWhite;
+            }
+            else
+            {
+                currentBot = botBlack;
+            }
         }
         else
         {
-            currentBot = botBlack;
+            if (turn == 1)
+            {
+                bgs.numTurns++;
+                if (teamWhite.turn == 1)
+                {
+                    currentBot = teamWhite.botAInstance;
+                    helper.panel.UpdateBotImages(teamWhite.botAInstance.name, teamBlack.botAInstance.name);
+                }
+                else
+                {
+                    currentBot = teamWhite.botBInstance;
+                    helper.panel.UpdateBotImages(teamWhite.botBInstance.name, teamBlack.botBInstance.name);
+                }
+
+                teamWhite.turn *= -1;
+            }
+            else
+            {
+                if (teamWhite.turn == 1)
+                {
+                    currentBot = teamBlack.botAInstance;
+                }
+                else
+                {
+                    currentBot = teamBlack.botBInstance;
+                }
+
+                teamBlack.turn *= -1;
+            }
         }
+
+        yield return null;
 
         NextMove selectedMove = null;
 
@@ -802,7 +998,14 @@ public class botMaster : MonoBehaviour
             {
 
                 helper.addBotMessage(" " + currentBot.name + " has recieved a penalty. Bot sent invalid move.");
-                resetBoardStates(botWhite, botBlack);
+                if (!nonResettables.isDuos)
+                {
+                    resetBoardStates(botWhite, botBlack);
+                }
+                else
+                {
+                    resetDuosBoardStates(teamWhite, teamBlack);
+                }
                 nextMove = getRandomBotMove(currentBot);
 
                 if (currentBot.color == 1)
@@ -830,7 +1033,7 @@ public class botMaster : MonoBehaviour
                 }
             }
 
-            if (currentBot.name == "Bothoven")
+            if (currentBot.name == "Bothoven" && nonResettables.playAudio)
             {
                 foreach (AudioSource audio in bothovenAudio)
                 {
@@ -849,7 +1052,7 @@ public class botMaster : MonoBehaviour
                 HelperFunctions.highlightSquare(HelperFunctions.findSquare(movePieceObj.position.x, movePieceObj.position.y), Color.green);
                 HelperFunctions.highlightSquare(HelperFunctions.findSquare(moveCoords.x, moveCoords.y), Color.red);
             }
-            yield return new WaitForSeconds(waitTime);
+            yield return new WaitForSeconds(nonResettables.waitTime);
 
             selectedMove = nextMove;
 
@@ -1041,7 +1244,14 @@ public class botMaster : MonoBehaviour
                 bgs.result = "Won by Opposing King Death";
                 bgs.winner = "Black";
 
-                bgs.winnerName = botBlack.name;
+                if (!nonResettables.isDuos)
+                {
+                    bgs.winnerName = botBlack.name;
+                }
+                else
+                {
+                    bgs.winnerName = teamBlack.botAInstance.name + " & " + teamBlack.botBInstance.name;
+                }
             }
             else
             {
@@ -1061,7 +1271,14 @@ public class botMaster : MonoBehaviour
                 bgs.result = "Won by Opposing King Death";
                 bgs.winner = "White";
 
-                bgs.winnerName = botWhite.name;
+                if (!nonResettables.isDuos)
+                {
+                    bgs.winnerName = botWhite.name;
+                }
+                else
+                {
+                    bgs.winnerName = teamWhite.botAInstance.name + " & " + teamWhite.botBInstance.name;
+                }
             }
             else
             {
@@ -1107,12 +1324,26 @@ public class botMaster : MonoBehaviour
                 if (turn == -1)
                 {
                     bgs.winner = "White";
-                    bgs.winnerName = botWhite.name;
+                    if (!nonResettables.isDuos)
+                    {
+                        bgs.winnerName = botWhite.name;
+                    }
+                    else
+                    {
+                        bgs.winnerName = teamWhite.botAInstance.name + " & " + teamWhite.botBInstance.name;
+                    }
                 }
                 else
                 {
                     bgs.winner = "Black";
-                    bgs.winnerName = botBlack.name;
+                    if (!nonResettables.isDuos)
+                    {
+                        bgs.winnerName = botBlack.name;
+                    }
+                    else
+                    {
+                        bgs.winnerName = teamBlack.botAInstance.name + " & " + teamBlack.botBInstance.name;
+                    }
                 }
             }
             else
@@ -1139,12 +1370,26 @@ public class botMaster : MonoBehaviour
                         if (turn == -1)
                         {
                             bgs.winner = "White";
-                            bgs.winnerName = botWhite.name;
+                            if (!nonResettables.isDuos)
+                            {
+                                bgs.winnerName = botWhite.name;
+                            }
+                            else
+                            {
+                                bgs.winnerName = teamWhite.botAInstance.name + " & " + teamWhite.botBInstance.name;
+                            }
                         }
                         else
                         {
                             bgs.winner = "Black";
-                            bgs.winnerName = botBlack.name;
+                            if (!nonResettables.isDuos)
+                            {
+                                bgs.winnerName = botBlack.name;
+                            }
+                            else
+                            {
+                                bgs.winnerName = teamBlack.botAInstance.name + " & " + teamBlack.botBInstance.name;
+                            }
                         }
                     }
                     else
@@ -1200,12 +1445,20 @@ public class botMaster : MonoBehaviour
 
             if (nonResettables.logMatch)
             {
-                logger.publishLog(SEASON_NAME + "_" + botWhite.name + " vs " + botBlack.name + ".txt");
+                if (!nonResettables.isDuos)
+                {
+                    logger.publishLog(SEASON_NAME + "_" + botWhite.name + " vs " + botBlack.name + ".txt");
+                }
+                else
+                {
+                    logger.publishLog(SEASON_NAME + "_" + teamWhite.botAInstance.name + "&" + teamWhite.botBInstance.name + " vs " + teamBlack.botAInstance.name + "&" + teamBlack.botBInstance.name + ".txt");
+                }
             }
 
             if (nonResettables.postElo)
             {
-                if (nonResettables.isBotTournament) nonResettables.postBotMatch(bgs.white, bgs.black, bgs.winnerName);
+                if (nonResettables.isBotTournament && !nonResettables.isDuos) nonResettables.postBotMatch(bgs.white, bgs.black, bgs.winnerName);
+                if (nonResettables.isBotTournament && nonResettables.isDuos) nonResettables.postBotMatchDuos(teamWhite, teamBlack, bgs.winnerName);
             }
 
             if (bgs.winnerName == "Thinking Bot II" && nonResettables.playAudio)
@@ -1696,16 +1949,16 @@ public class botMaster : MonoBehaviour
 
     public void increaseMoveSpeed()
     {
-        waitTime -= 0.5f;
+        nonResettables.waitTime -= 0.25f;
 
-        if (waitTime < 0)
+        if (nonResettables.waitTime < 0)
         {
-            waitTime = 0f;
+            nonResettables.waitTime = 0f;
         }
     }
 
     public void decreaseMoveSpeed()
     {
-        waitTime += 0.5f;
+        nonResettables.waitTime += 0.25f;
     }
 }

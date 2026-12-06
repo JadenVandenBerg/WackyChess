@@ -47,8 +47,8 @@ public class botMaster : MonoBehaviour
         nonResettables.isBotTournament = false;
         nonResettables.isDuos = false;
         //SEASON_NAME = "WCTourney_S5";
-        waitTime = 1;
-        nonResettables.playAudio = false;
+        waitTime = 2;
+        nonResettables.playAudio = true;
         nonResettables.logMatch = false;
         nonResettables.ruleset = "Wacky";
         nonResettables.postElo = true;
@@ -224,7 +224,7 @@ public class botMaster : MonoBehaviour
             if (!nonResettables.isBotTournament)
             {
                 //Replace these with your bots if it is a tournament
-                botWhite = new BattleBot(1);
+                botWhite = new BotsLimited(1);
                 botBlack = new OneMoveBot(-1);
                 // For WCSingle
                 /*

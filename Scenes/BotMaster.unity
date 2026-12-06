@@ -1287,6 +1287,7 @@ MonoBehaviour:
   - {fileID: 847635467}
   - {fileID: 847635466}
   - {fileID: 847635465}
+  timeForPenalty: 0
 --- !u!82 &847635464
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1300,7 +1301,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 78f31990545d132498fd7166ca5836c0, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.42
   m_Pitch: 1
   Loop: 0
   Mute: 0

@@ -16,9 +16,10 @@ public class SidePanelAdjust : MonoBehaviour
 
     private RectTransform imageGridTransform;
     private GridLayoutGroup gridLayout;
+    private Transform botMatchPanel;
 
     void Start()
-    { 
+    {
         RectTransform canvasRect = canvas.GetComponent<RectTransform>();
         RectTransform rect = GetComponent<RectTransform>();
 
@@ -73,13 +74,9 @@ public class SidePanelAdjust : MonoBehaviour
 
     void CreateBotMatchInfoPanel(Transform parent)
     {
-        if (gameData.botBlack == null || gameData.botWhite == null)
-        {
-            return;
-        }
-
         GameObject panelObj = new GameObject("BotMatchPanel", typeof(RectTransform), typeof(Image), typeof(VerticalLayoutGroup));
         panelObj.transform.SetParent(parent, false);
+        botMatchPanel = panelObj.transform;
 
         Image bg = panelObj.GetComponent<Image>();
         bg.color = new Color(0.2f, 0.2f, 0.2f, 0.85f);
@@ -93,7 +90,14 @@ public class SidePanelAdjust : MonoBehaviour
         LayoutElement layoutElem = panelObj.AddComponent<LayoutElement>();
         layoutElem.flexibleHeight = 1;
 
-        CreateBotImage(panelObj.transform, gameData.botBlack.name);
+        if (nonResettables.isDuos)
+        {
+            CreateBotImage(panelObj.transform, gameData.teamBlack.botAInstance.name + " & " + gameData.teamBlack.botBInstance.name);
+        }
+        else
+        {
+            CreateBotImage(panelObj.transform, gameData.botBlack.name);
+        }
 
         GameObject messagePanel = new GameObject("MessagePanel", typeof(RectTransform), typeof(VerticalLayoutGroup), typeof(Image));
         messagePanel.transform.SetParent(panelObj.transform, false);
@@ -125,7 +129,14 @@ public class SidePanelAdjust : MonoBehaviour
             botMessageLines[i] = line;
         }
 
-        CreateBotImage(panelObj.transform, gameData.botWhite.name);
+        if (nonResettables.isDuos)
+        {
+            CreateBotImage(panelObj.transform, gameData.teamWhite.botAInstance.name + " & " + gameData.teamWhite.botBInstance.name);
+        }
+        else
+        {
+            CreateBotImage(panelObj.transform, gameData.botWhite.name);
+        }
     }
 
     private Queue<string> botMessageQueue = new Queue<string>();
@@ -478,5 +489,31 @@ public class SidePanelAdjust : MonoBehaviour
     {
         RectTransform rect = GetComponent<RectTransform>();
         CreateSidePanel(rect);
+    }
+
+    public void UpdateBotImages(string white, string black)
+    {
+        if (botMatchPanel == null)
+        {
+            Debug.LogWarning("BotMatchPanel not found.");
+            return;
+        }
+
+        for (int i = botMatchPanel.childCount - 1; i >= 0; i--)
+        {
+            Transform child = botMatchPanel.GetChild(i);
+
+            if (child.name.EndsWith("_Image"))
+            {
+                Destroy(child.gameObject);
+            }
+        }
+
+        CreateBotImage(botMatchPanel, black);
+        CreateBotImage(botMatchPanel, white);
+
+        botMatchPanel.Find(black + "_Image").SetSiblingIndex(0);
+        botMatchPanel.Find("MessagePanel").SetSiblingIndex(1);
+        botMatchPanel.Find(white + "_Image").SetSiblingIndex(2);
     }
 }

@@ -314,7 +314,7 @@ public class KamikazeBot : BotTemplate
 
                 if (botBoardControl > bestBoardControl && !Kamimaze_canOppAttackPiece(getCloneFromOriginalPiece(piece, cloneState.boardGrid), cloneState))
                 {
-                    Debug.Log("New Best Landmine Board Control: " + botBoardControl + " Start: " + botBoardControl_Start);
+                    //Debug.Log("New Best Landmine Board Control: " + botBoardControl + " Start: " + botBoardControl_Start);
                     bestMove = nextMove;
                     bestBoardControl = botBoardControl;
                 }

@@ -50,6 +50,11 @@ public abstract class BotTemplate {
 	* Called from bot master script
 	*/
 	public void choosePieces() {
+		
+	}
+
+	public void choosePieces_()
+    {
 		List<Piece> pawns = BotHelperFunctions.getPiecesTypeRandom("Pawn", color);
 		pieces.AddRange(pawns);
 

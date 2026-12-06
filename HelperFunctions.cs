@@ -1363,8 +1363,16 @@ public class HelperFunctions : MonoBehaviour
             return;
         }
 
-        panel.whiteCountText.text = $"{gameData.botWhite.name}: {gameData.pointsOnBoard[0]}";
-        panel.blackCountText.text = $"{gameData.botBlack.name}: {gameData.pointsOnBoard[1]}";
+        if (nonResettables.isDuos)
+        {
+            panel.whiteCountText.text = $"{gameData.teamWhite.botAInstance.name} & {gameData.teamWhite.botBInstance.name}: {gameData.pointsOnBoard[0]}";
+            panel.blackCountText.text = $"{gameData.teamBlack.botAInstance.name} & {gameData.teamBlack.botBInstance.name}: {gameData.pointsOnBoard[0]}";
+        }
+        else
+        {
+            panel.whiteCountText.text = $"{gameData.botWhite.name}: {gameData.pointsOnBoard[0]}";
+            panel.blackCountText.text = $"{gameData.botBlack.name}: {gameData.pointsOnBoard[1]}";
+        }
     }
 
     public static int[,] addTo2DArray(int[,] arr, int[] toAdd)

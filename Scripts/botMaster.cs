@@ -314,8 +314,8 @@ public class botMaster : MonoBehaviour
             if (!nonResettables.isBotTournament)
             {
                 //Replace these with your bots if it is a tournament
-                botWhite = new AssassinBot(1);
-                botBlack = new YOLOBot(-1);
+                botWhite = new SpeedrunnerBot2(1);
+                botBlack = new BottusMinimus(-1);
                 // For WCSingle
                 /*
                 int rand = globalDefs.globalRand.Next(1, 3);

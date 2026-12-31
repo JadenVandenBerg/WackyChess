@@ -25,7 +25,7 @@ public class BattleBot : BotTemplate
     const int checkWeight = 25;
     const int battleSquareWeight = 5;
     const double layer2CaptureDampener = 0.75;
-    const string debugMap = "disabled";
+    //const string debugMap = "disabled";
     List<BattleSquare> battleSquares = new List<BattleSquare>();
     List<Piece> endageredPieces = new List<Piece>();
     double endageredTotal = 0;
@@ -520,7 +520,7 @@ public class BattleBot : BotTemplate
         float oppPoints = this.color == -1 ? pointsOnBoard[0] : pointsOnBoard[1];
         float overallPts = botPoints - oppPoints;
 
-        if (debugMap == "number")
+        /*if (debugMap == "number")
         {
             foreach (BattleSquare battleSquare in battleSquares)
             {
@@ -555,7 +555,7 @@ public class BattleBot : BotTemplate
                     HelperFunctions.highlightSquare(HelperFunctions.findSquare(battleSquare.square.x, battleSquare.square.y), Color.white);
                 }
             }
-        }
+        }*/
 
         /*if (theBattleSquare.x == 0) //If there is no battlesquare
         {

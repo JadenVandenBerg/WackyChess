@@ -409,7 +409,7 @@ public class SpeedrunnerBot2 : BotTemplate
                     }
 
                     BoardState clonestate2 = simulateMove(clonestate, nextMove2);
-                    List<NextMove> allMovesThird = getAllPossibleBotMovesAndAbilities(this, clonestate2d, this.color);
+                    List<NextMove> allMovesThird = getAllPossibleBotMovesAndAbilities(this, clonestate2, this.color);
 
                     foreach (NextMove nextMove3 in allMovesThird)
                     {

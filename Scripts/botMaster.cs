@@ -28,8 +28,9 @@ public class botMaster : MonoBehaviour
     public AudioSource trackFinish;
     public AudioSource worldRecord;
     public int timeForPenalty;
-    public bool botmaniaActive = false;
-    public string botmaniaPath = @"C:\Users\fuzzy\Wacky Chess\Assets\Resources\botmaniaLBOfficial.json";
+    public bool botmaniaActive = true;
+    private string botmaniaPath = Application.dataPath + "/Resources/CarterBots/botmaniaLBOfficial.json";
+    //public string botmaniaPath = @"C:/Users/Jay/Wacky Chess/Assets/Resources/CarterBots/botmaniaLBOfficial.json";
     public int trackIndex;
     GameLogger logger = new GameLogger();
 
@@ -58,6 +59,7 @@ public class botMaster : MonoBehaviour
         SEASON_NAME = "SEASON10";
         nonResettables.playAudio = true;
         nonResettables.logMatch = true;
+        botmaniaActive = true;
         nonResettables.ruleset = "Wacky";
         nonResettables.postElo = true;
         timeForPenalty = 5000; //This is in milliseconds.
@@ -214,12 +216,12 @@ public class botMaster : MonoBehaviour
 
                 //Div 2-4, 7-10
                 //nonResettables.botTournament = new BotTournament(div2[0], div2[1], div2[2], div2[3], div2[4], div2[5], div2[6], div2[7], false);
-                //nonResettables.botTournament = new BotTournament(div3[0], div3[1], div3[2], div3[3], div3[4], div3[5], div3[6], div3[7], false);
+                nonResettables.botTournament = new BotTournament(div3[0], div3[1], div3[2], div3[3], div3[4], div3[5], div3[6], div3[7], false);
                 //nonResettables.botTournament = new BotTournament(div4[0], div4[1], div4[2], div4[3], div4[4], div4[5], div4[6], div4[7], false);
                 //nonResettables.botTournament = new BotTournament(div7[0], div7[1], div7[2], div7[3], div7[4], div7[5], div7[6], div7[7], false);
                 //nonResettables.botTournament = new BotTournament(div8[0], div8[1], div8[2], div8[3], div8[4], div8[5], div8[6], div8[7], false);
                 //nonResettables.botTournament = new BotTournament(div9[0], div9[1], div9[2], div9[3], div9[4], div9[5], div9[6], div9[7], false);
-                nonResettables.botTournament = new BotTournament(div10[0], div10[1], div10[2], div10[3], div10[4], div10[5], div10[6], div10[7], false);
+                //nonResettables.botTournament = new BotTournament(div10[0], div10[1], div10[2], div10[3], div10[4], div10[5], div10[6], div10[7], false);
             }
 
             var bots = nonResettables.botTournament.nextGame();
@@ -373,23 +375,22 @@ public class botMaster : MonoBehaviour
             if (!nonResettables.isBotTournament)
             {
                 //Replace these with your bots if it is a tournament
-                botWhite = new Balbotro(1);
-                botBlack = new RandomBot(-1);
+                //botWhite = new BotsUniversal(1);
+                //botBlack = new RandomBot(-1);
 
                 // For WCSingle
-                /*
                 int rand = globalDefs.globalRand.Next(1, 3);
                 if (rand == 1)
                 {
-                    botWhite = new TwoMoveBot(1);
-                    botBlack = new BotThatDoesStuff(-1);
+                    botWhite = new BotsUniversal(1);
+                    botBlack = new BotsLimited(-1);
                 }
                 else
                 {
-                    botWhite = new BotThatDoesStuff(1); 
-                    botBlack = new TwoMoveBot(-1);
+                    botWhite = new BotsLimited(1); 
+                    botBlack = new BotsUniversal(-1);
                 }
-                */
+                
             }
 
             if ((nonResettables.isBotTournament && !nonResettables.isDuos) || !nonResettables.isBotTournament)
@@ -1516,7 +1517,7 @@ public class botMaster : MonoBehaviour
                 if (currentBot.checkpoints.Count == 0)
                 {
                     currentBot.finished = true;
-
+                     
                     List<OrderedDictionary> lbs = JsonConvert.DeserializeObject<List<OrderedDictionary>>(File.ReadAllText(botmaniaPath));
 
                     OrderedDictionary lb = lbs[trackIndex - 1];
@@ -1533,7 +1534,7 @@ public class botMaster : MonoBehaviour
                         else
                         {
                             botHasFasterTime = true;
-                            helper.addBotMessage(currentBot.name + " finished Test Track " + trackIndex + " with a time of " + currentBot.raceTime + ". No PB.");
+                            helper.addBotMessage(currentBot.name + " finished Track " + trackIndex + " with a time of " + currentBot.raceTime + ". No PB.");
                         }
                     }
 

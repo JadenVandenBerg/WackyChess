@@ -829,6 +829,11 @@ public class BotsLimited : BotTemplate
             botIndex = 13;
         }
 
+        if (botIndex != 16)
+        {
+            bhNotesToPlay.Clear();
+        }
+
         if (botIndex == 0)
         {
             gameData.helper.addBotMessage("Bots Ltd. Selects Pawn Bot");

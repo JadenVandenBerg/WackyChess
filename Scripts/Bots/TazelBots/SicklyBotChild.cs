@@ -1334,6 +1334,7 @@ public class SicklyBotChild : BotTemplate
 
                 }
 
+                //Fix this
                 BoardState cloneState10;
                 if (bestOppNextMove5.moveType == "move")
                 {

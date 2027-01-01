@@ -39,6 +39,9 @@ public abstract class BotTemplate {
 	public bool penalty { get; set; } = false;
 	public string name { get; set; } = "Template";
 	public bool debug { get; set; } = false;
+	public float raceTime { get; set; } = 0;
+	public List<coords> checkpoints { get; set; } = new List<coords>();
+	public bool finished { get; set; } = false;
 
 	//1: white, -1: black
 	public int color { get; set; } = 0;

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.Threading;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -14,6 +15,7 @@ using System.IO;
 using System.Text;
 using static BotHelperFunctions;
 using UnityEngine.SceneManagement;
+using Newtonsoft.Json;
 
 public class botMaster : MonoBehaviour
 {
@@ -23,7 +25,12 @@ public class botMaster : MonoBehaviour
     public HelperFunctions helper;
     public AudioSource thinkingBotII;
     public AudioSource[] bothovenAudio;
+    public AudioSource trackFinish;
+    public AudioSource worldRecord;
     public int timeForPenalty;
+    public bool botmaniaActive = false;
+    public string botmaniaPath = @"C:\Users\fuzzy\Wacky Chess\Assets\Resources\botmaniaLBOfficial.json";
+    public int trackIndex;
     GameLogger logger = new GameLogger();
 
     BotTemplate botWhite;
@@ -368,6 +375,7 @@ public class botMaster : MonoBehaviour
                 //Replace these with your bots if it is a tournament
                 botWhite = new Balbotro(1);
                 botBlack = new RandomBot(-1);
+
                 // For WCSingle
                 /*
                 int rand = globalDefs.globalRand.Next(1, 3);
@@ -411,6 +419,19 @@ public class botMaster : MonoBehaviour
             {
                 bgs.white = teamWhite.botAInstance + " & " + teamWhite.botBInstance;
                 bgs.black = teamBlack.botAInstance + " & " + teamBlack.botBInstance;
+            }
+
+            //Botmania
+            if (botmaniaActive)
+            {
+                System.Random rnd_ = new System.Random();
+                trackIndex = rnd_.Next(1, 11);
+
+                List<coords> track = Botmania.officialTrackW[trackIndex - 1];
+                List<coords> trackB = Botmania.officialTrackB[trackIndex - 1];
+
+                botWhite.checkpoints.AddRange(track);
+                botBlack.checkpoints.AddRange(trackB);
             }
 
             gameData.boardGrid = HelperFunctions.initBoardGrid();
@@ -1174,6 +1195,8 @@ public class botMaster : MonoBehaviour
         Debug.LogWarning("AllMoves: " + allMoves.Count);
         debug_printBoardGrid(gameData.boardGrid, true, false);
 
+        currentBot.raceTime += 1;
+
         if (currentBot.penalty)
         {
             Debug.Log("Bot " + currentBot.name + " has a penalty. Executing random move");
@@ -1196,6 +1219,8 @@ public class botMaster : MonoBehaviour
             }
             watch.Stop();
             watchMS = watch.ElapsedMilliseconds;
+
+            currentBot.raceTime += (watchMS * 0.001f);
 
             if (currentBot.name == "Thinking Bot II" && nonResettables.playAudio)
             {
@@ -1458,6 +1483,100 @@ public class botMaster : MonoBehaviour
                     var deathVars = helper.executeAbility(randomMove.ability);
                     death = deathVars.death;
                     check = deathVars.check;
+                }
+            }
+        }
+
+        //Botmania
+        if (botmaniaActive)
+        {
+            if (!currentBot.finished)
+            {
+                List<coords> bmsquares = new List<coords>();
+                List<Piece> piecesOnBoard = HelperFunctions.getPiecesOnBoard();
+                foreach (Piece p in piecesOnBoard)
+                {
+                    if (p.color == turn && !bmsquares.Contains(p.position))
+                    {
+                        bmsquares.Add(p.position);
+                    }
+                }
+
+                if (currentBot.checkpoints.Count > 0)
+                {
+                    foreach (coords square in bmsquares)
+                    {
+                        if (currentBot.checkpoints.Contains(square))
+                        {
+                            currentBot.checkpoints.Remove(square);
+                        }
+                    }
+                }
+
+                if (currentBot.checkpoints.Count == 0)
+                {
+                    currentBot.finished = true;
+
+                    List<OrderedDictionary> lbs = JsonConvert.DeserializeObject<List<OrderedDictionary>>(File.ReadAllText(botmaniaPath));
+
+                    OrderedDictionary lb = lbs[trackIndex - 1];
+
+                    bool botHasFasterTime = false;
+
+                    if (lb.Contains(currentBot.name))
+                    {
+                        if (currentBot.raceTime < Convert.ToSingle(lb[currentBot.name]))
+                        {
+                            lb.Remove(currentBot.name);
+                        }
+
+                        else
+                        {
+                            botHasFasterTime = true;
+                            helper.addBotMessage(currentBot.name + " finished Test Track " + trackIndex + " with a time of " + currentBot.raceTime + ". No PB.");
+                        }
+                    }
+
+                    if (!botHasFasterTime)
+                    {
+                        bool isBotLast = true;
+                        int pos = 0;
+                        foreach (DictionaryEntry bot in lb)
+                        {
+                            if (currentBot.raceTime < Convert.ToSingle(lb[bot.Key]))
+                            {
+                                lb.Insert(pos, currentBot.name, currentBot.raceTime);
+                                isBotLast = false;
+                                break;
+                            }
+
+                            else
+                            {
+                                pos++;
+                            }
+                        }
+
+                        if (isBotLast)
+                        {
+                            lb.Insert(pos, currentBot.name, currentBot.raceTime);
+                        }
+
+                        int realPos = pos + 1;
+                        helper.addBotMessage(currentBot.name + " ranked #" + realPos + " on Test Track " + trackIndex + " with a time of " + currentBot.raceTime + ".");
+
+                        if (pos == 0)
+                        {
+                            worldRecord.Play();
+                        }
+                        else
+                        {
+                            trackFinish.Play();
+                        }
+                    }
+
+                    lbs[trackIndex - 1] = lb;
+
+                    File.WriteAllText(botmaniaPath, JsonConvert.SerializeObject(lbs, Formatting.Indented));
                 }
             }
         }

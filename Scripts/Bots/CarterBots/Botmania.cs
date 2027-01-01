@@ -8,6 +8,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using static BotHelperFunctions;
 using static UndoMoveBotHelperFunctions;
+using static HelperFunctions;
 
 
 public class Botmania : BotTemplate
@@ -20,25 +21,59 @@ public class Botmania : BotTemplate
 		choosePieces();
 	}
 
-    Dictionary<string, object> testTrack1 = new Dictionary<string, object>
-    {
-        ["TrackName"] = "Test Track 1",
-        ["Checkpoints"] = new List<string> { "42", "52" },
-        ["Finish"] = "33"
+    public static List<List<coords>> officialTrackW = new List<List<coords>>
+	{
+		new List<coords> { new coords(4, 4), new coords(5, 4), new coords(4, 5), new coords(5, 5)},
+		new List<coords> { new coords(2, 4), new coords(5, 3), new coords(2, 6)},
+		new List<coords> { new coords(1, 8), new coords(8, 8)},
+		new List<coords> { new coords(6, 3), new coords(5, 4), new coords(4, 5)},
+		new List<coords> { new coords(8, 5), new coords(6, 3), new coords(7, 4)},
+		new List<coords> { new coords(5, 8)},
+		new List<coords> { new coords(3, 3), new coords(5, 3), new coords(7, 3)},
+		new List<coords> { new coords(7, 5), new coords(5, 6), new coords(3, 4)},
+		new List<coords> { new coords(1, 4), new coords(8, 4), new coords(4, 5)},
+		new List<coords> { new coords(5, 3), new coords(5, 4), new coords(5, 5), new coords(5, 6)},
     };
 
-	Dictionary<string, float> testTrack1Ldb = new Dictionary<string, float>();
+    public static List<List<coords>> officialTrackB = new List<List<coords>>
+    {
+        new List<coords> { new coords(4, 5), new coords(5, 5), new coords(4, 4), new coords(5, 4)},
+        new List<coords> { new coords(2, 5), new coords(5, 6), new coords(2, 3)},
+        new List<coords> { new coords(1, 1), new coords(8, 1)},
+        new List<coords> { new coords(6, 6), new coords(5, 5), new coords(4, 4)},
+        new List<coords> { new coords(8, 4), new coords(6, 6), new coords(7, 5)},
+        new List<coords> { new coords(5, 1)},
+        new List<coords> { new coords(3, 6), new coords(5, 6), new coords(7, 6)},
+        new List<coords> { new coords(7, 4), new coords(5, 3), new coords(3, 5)},
+        new List<coords> { new coords(1, 5), new coords(8, 5), new coords(4, 4)},
+        new List<coords> { new coords(5, 6), new coords(5, 5), new coords(5, 4), new coords(5, 3)},
+    };
 
-    bool checkPointsCollected = false;
-	bool finishedMap = false;
-	int turns = 0;
-	List<coords> checkPointsAlreadyCollected = new List<coords>();
+    public static List<List<coords>> testTrackW = new List<List<coords>>
+	{
+        new List<coords> { new coords(3, 3), new coords(5, 3), new coords(4, 3)},
+        new List<coords> { new coords(4, 3), new coords(5, 5), new coords(6, 4)},
+        new List<coords> { new coords(6, 3), new coords(3, 8), new coords(5, 7)},
+        new List<coords> { new coords(3, 3), new coords(4, 4), new coords(5, 5)},
+        new List<coords> { new coords(4, 7), new coords(3, 5), new coords(7, 4)},
+    };
+
+    public static List<List<coords>> testTrackB = new List<List<coords>>
+    {
+        new List<coords> { new coords(3, 6), new coords(5, 6), new coords(4, 6)},
+        new List<coords> { new coords(4, 6), new coords(5, 4), new coords(6, 5)},
+        new List<coords> { new coords(6, 6), new coords(3, 1), new coords(5, 2)},
+        new List<coords> { new coords(3, 6), new coords(4, 5), new coords(5, 4)},
+        new List<coords> { new coords(4, 2), new coords(3, 4), new coords(7, 5)},
+    };
+
+    public static List<coords> testTrack1 = new List<coords> { new coords(3, 3), new coords(5, 3), new coords(4,3)};
+    public static List<coords> testTrack1b = new List<coords> { new coords(3, 6), new coords(5, 6), new coords(4, 6) };
 
     override
 
 	public NextMove nextMove()
 	{
-		turns += 1;
 		float bestMoveDiff = -1000;
 		List<NextMove> validMoves = new List<NextMove>();
 		List<NextMove> allMoves = getAllPossibleBotMovesAndAbilities(this, this.currentBoardState, this.color);
@@ -110,77 +145,6 @@ public class Botmania : BotTemplate
 		{
 			move.ability.piece = getOriginalPieceFromClone(move.ability.piece);
 		}
-
-        BoardState cloneState_;
-        if (move.moveType == "move")
-        {
-            cloneState_ = simulatePieceMove(this, this.currentBoardState, move.move.p, move.move.coords);
-        }
-        else
-        {
-            cloneState_ = simulatePieceAbility(this, this.currentBoardState, move.ability);
-        }
-
-		if (finishedMap == false)
-		{
-			if (checkPointsCollected == false)
-			{
-				checkPointsCollected = true;
-				foreach (string cp in (IEnumerable<string>)testTrack1["Checkpoints"])
-				{
-					coords cpCoords = new coords();
-					string x = cp[0].ToString();
-					cpCoords.x = int.Parse(x);
-                    string y = cp[1].ToString();
-                    cpCoords.y = int.Parse(y);
-
-					if (checkPointsAlreadyCollected.Contains(cpCoords) == false)
-					{
-                        bool onCoords = false;
-                        List<Piece> piecesOnCoords = isolatedGetPiecesOnCoordsBoardGrid(cpCoords.x - 1, cpCoords.y - 1, cloneState_.boardGrid, false);
-
-						foreach (Piece piece in piecesOnCoords)
-						{
-							if (piece.color == this.color)
-							{
-								onCoords = true;
-								checkPointsAlreadyCollected.Add(cpCoords);
-							}
-						}
-
-						if (onCoords == false)
-						{
-							checkPointsCollected = false;
-						}
-                    }
-                }
-			}
-
-            if (checkPointsCollected == true)
-            {
-				coords finCoords = new coords();
-				string finish = testTrack1["Finish"].ToString();
-                string x = finish[0].ToString();
-                finCoords.x = int.Parse(x);
-                string y = finish[1].ToString();
-                finCoords.y = int.Parse(y);
-
-                List<Piece> piecesOnCoords = isolatedGetPiecesOnCoordsBoardGrid(finCoords.x - 1, finCoords.y - 1, cloneState_.boardGrid, false);
-
-                foreach (Piece piece in piecesOnCoords)
-                {
-                    if (piece.color == this.color)
-                    {
-						finishedMap = true;
-						Debug.Log("Track finished in " + turns + " turns.");
-						testTrack1Ldb[this.name] = turns;
-
-                    }
-                }
-
-            }
-        }
-
         return move;
 	}
 }

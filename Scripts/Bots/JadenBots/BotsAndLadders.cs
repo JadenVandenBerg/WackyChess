@@ -70,6 +70,32 @@ public class BotsAndLadders : BotTemplate
                     end = c1;
                 }
             }
+            else
+            {
+                if (c1.y > c2.y)
+                {
+                    end = c1;
+                    start = c2;
+                }
+                else if (c1.y == c2.y)
+                {
+                    if (c1.x > c2.x)
+                    {
+                        end = c1;
+                        start = c2;
+                    }
+                    else
+                    {
+                        end = c2;
+                        start = c1;
+                    }
+                }
+                else
+                {
+                    end = c2;
+                    start = c1;
+                }
+            }
 
             path = generatePath(start, end);
         }
@@ -110,6 +136,32 @@ public class BotsAndLadders : BotTemplate
                 {
                     start = c2;
                     end = c1;
+                }
+            }
+            else
+            {
+                if (c1.y < c2.y)
+                {
+                    end = c1;
+                    start = c2;
+                }
+                else if (c1.y == c2.y)
+                {
+                    if (c1.x < c2.x)
+                    {
+                        end = c1;
+                        start = c2;
+                    }
+                    else
+                    {
+                        end = c2;
+                        start = c1;
+                    }
+                }
+                else
+                {
+                    end = c2;
+                    start = c1;
                 }
             }
 

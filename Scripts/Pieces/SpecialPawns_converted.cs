@@ -3050,7 +3050,7 @@ public class FusionPawn : Piece
         }
     }
 }
-/*
+
 public class ReincarnatingPawn : Piece
 {
     public int color { get; set; } = 1; //1 White, -1 Black
@@ -3129,4 +3129,3 @@ public class ReincarnatingPawn : Piece
         }
     }
 }
-*/

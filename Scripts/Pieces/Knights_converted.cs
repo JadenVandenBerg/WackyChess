@@ -3037,7 +3037,7 @@ public class FusionKnight : Piece
         }
     }
 }
-/*
+
 public class ReincarnatingKnight : Piece
 {
     public bool disabled { get; set; } = false;
@@ -3118,7 +3118,7 @@ public class ReincarnatingKnight : Piece
         }
     }
 }
-*/
+
 public class LongForkKnight : Piece
 {
     public bool disabled { get; set; } = false;

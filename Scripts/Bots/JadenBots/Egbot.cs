@@ -51,17 +51,12 @@ public class Egbot : BotTemplate
         return allMoves;
     }
 
-    float PRUNE_CUTOFF = 0f;
-    float PRUNE_SCALE = 0.25f;
     Queue<NextMove> lastFiveMoves = new Queue<NextMove>();
-
-    int nodes = 0;
 
     override
     public NextMove nextMove()
     {
         int DEPTH = 4;
-        float max = Mathf.NegativeInfinity;
         float maxScore = Mathf.NegativeInfinity;
 
         NextMove bestMove = null;
@@ -141,7 +136,6 @@ public class Egbot : BotTemplate
 
         //Debug.Log("Egbot looked at " + nodes + " nodes.");
 
-        nodes = 0;
         if (bestMove != null)
         {
             lastFiveMoves.Enqueue(bestMove);
@@ -158,7 +152,6 @@ public class Egbot : BotTemplate
     {
         if (depth == 0)
         {
-            nodes++;
             return evaluate(bs);
         }
 
@@ -181,8 +174,6 @@ public class Egbot : BotTemplate
 
         if (allMoves.Count == 0)
         {
-            nodes++;
-
             if (depth != 1) {
                 if (Jay_isCheck(this, bs, color))
                 {
@@ -259,7 +250,6 @@ public class Egbot : BotTemplate
     {
         if (depth == 0)
         {
-            nodes++;
             return evaluate(bs);
         }
 
@@ -277,7 +267,6 @@ public class Egbot : BotTemplate
 
         if (allMoves.Count == 0)
         {
-            nodes++;
             return evaluate(bs);
         }
 

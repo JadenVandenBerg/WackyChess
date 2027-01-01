@@ -4244,7 +4244,7 @@ public class HelperFunctions : MonoBehaviour
             List<Piece> piecesOnSquare = getPiecesOnSquareBoardGrid(square);
             foreach(Piece p in piecesOnSquare)
             {
-                if (p.lives == 0)
+                if (p.lives == 0 || (nonResettables.ruleset == "Reincarnating" && checkState(p, PieceState.Reincarnating)))
                 {
                     continue;
                 }
@@ -4666,5 +4666,51 @@ public class HelperFunctions : MonoBehaviour
             return 0;
         }
         return 1;
+    }
+
+    public static string[] getRandomMarathonMatch(string season)
+    {
+        string path = Application.dataPath + "/Resources/" + season + "_WCMarathon.csv";
+
+        if (!File.Exists(path))
+        {
+            Debug.LogError("Marathon file not found: " + path);
+            return null;
+        }
+
+        List<string> lines = new List<string>(File.ReadAllLines(path));
+
+        lines.RemoveAll(line => string.IsNullOrWhiteSpace(line));
+
+        if (lines.Count == 0)
+        {
+            return null;
+        }
+
+        int randIndex = globalDefs.globalRand.Next(lines.Count);
+
+        string[] values = lines[randIndex].Split(',');
+
+        if (values.Length != 3 || string.IsNullOrWhiteSpace(values[0]) || string.IsNullOrWhiteSpace(values[1]) || string.IsNullOrWhiteSpace(values[2]))
+        {
+            Debug.LogError("Invalid marathon line: " + lines[randIndex]);
+            return null;
+        }
+
+        string[] result = new string[] { values[0].Trim(), values[1].Trim(), values[2].Trim() };
+
+        lines.RemoveAt(randIndex);
+
+        try
+        {
+            File.WriteAllLines(path, lines);
+        }
+        catch (IOException e)
+        {
+            Debug.LogError("Failed to update marathon file: " + e.Message);
+            return null;
+        }
+
+        return result;
     }
 }

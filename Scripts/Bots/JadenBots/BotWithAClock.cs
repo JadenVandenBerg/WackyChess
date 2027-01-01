@@ -78,17 +78,7 @@ public class BotWithAClock : BotTemplate
 
                 if (bestMove == null)
                 {
-                    Debug.LogError("BotWithAClock bestmove is null");
                     return getRandomBotMove(this);
-                }
-
-                if (bestMove.moveType == "move")
-                {
-                    Debug.Log("Depth: " + depth + ". Move: " + bestMove.move.p + " to " + bestMove.move.coords.x + "," + bestMove.move.coords.y + " Score: " + bestScore);
-                }
-                else if (bestMove.moveType == "ability")
-                {
-                    Debug.Log("Depth: " + depth + ". Ability: " + bestMove.ability.piece + "(" + bestMove.ability.ability + ") to " + bestMove.ability.coords.x + "," + bestMove.ability.coords.y + " Score: " + bestScore);
                 }
             }
 
@@ -97,7 +87,6 @@ public class BotWithAClock : BotTemplate
 
         if (bestMove == null)
         {
-            Debug.LogWarning("ERROR. No move returned");
             return getRandomBotMove(this);
         }
 

@@ -46,119 +46,146 @@ public class botMaster : MonoBehaviour
         //and replace it with
         //List<string> randomBots = new List<string>{"fsaf", "asd", "asdad", "asdasd", "asdad", "asda", "asdad", "ads"};
 
-        nonResettables.isBotTournament = false;
+        nonResettables.isBotTournament = true;
         nonResettables.isDuos = false;
-        //SEASON_NAME = "WCDuos_SEASON1";
-        nonResettables.playAudio = false;
-        nonResettables.logMatch = false;
+        SEASON_NAME = "SEASON10";
+        nonResettables.playAudio = true;
+        nonResettables.logMatch = true;
         nonResettables.ruleset = "Wacky";
         nonResettables.postElo = true;
         timeForPenalty = 5000; //This is in milliseconds.
+        nonResettables.checkmateWaitTime = 5f;
 
-        if (nonResettables.isBotTournament && !nonResettables.isDuos)
+        if (nonResettables.isBotTournament && !nonResettables.isDuos && !SEASON_NAME.Contains("Marathon"))
         {
             if (nonResettables.botTournament == null)
             {
                 List<string> forceNames = new List<string>
                 {
-                    "BotsAndLadders"
+                    "BotsUniversal",
+                    "Balbotro"
                 };
 
                 List<string> randomBots = nonResettables.getXRandomBots(forceNames, "Jaden", 8);
 
                 List<string> div1 = new List<string>
                 {
-                    Bots.BottusMaximus,
-                    Bots.Bloodbot,
-                    Bots.G2EBot,
-                    Bots.ShieldBot,
-                    Bots.ChristopherColumbot,
-                    Bots.RestrictorBot,
-                    Bots.BOTential,
-                    Bots.SavageBeastBot,
+                    Bots.BotniaAndHerzebotvina,
+                    Bots.BotThatDoesStuff,
+                    Bots.ThinkingBot,
+                    Bots.OnePointFiveMoveBot,
+                    Bots.Botkrieg,
+                    Bots.Egbot,
+                    Bots.KamikazeBot,
+                    Bots.ThinkingBotII,
                 };
 
                 List<string> div2 = new List<string>
                 {
-                    Bots.ThinkingBot,
-                    Bots.OnePointFiveMoveBot,
-                    Bots.BotWithAClock,
                     Bots.TwoMoveBot,
-                    Bots.EqualityBot,
-                    Bots.BlindAsABot,
-                    Bots.FiveXRandomBot,
-                    Bots.Bothoven,
+                    Bots.BotWithAClock,
+                    Bots.LaserBot,
+                    Bots.BotByTheBook,
+                    Bots.NearsightedBot,
+                    Bots.ColinMcBot,
+                    Bots.WeightingBot,
+                    Bots.ChatterBot,
                 };
 
                 List<string> div3 = new List<string>
                 {
-                    Bots.Abilibot,
-                    Bots.AssassinBot,
-                    Bots.MarchingBot,
-                    Bots.AggroBot,
-                    Bots.Botfish,
-                    Bots.BotRoss,
-                    Bots.AdventurousKingBot,
-                    Bots.AmazeingBot,
+                    Bots.G2EBot,
+                    Bots.BotsAndLadders,
+                    Bots.MercenaryBot,
+                    Bots.EqualityBot,
+                    Bots.MigratingBot,
+                    Bots.BottusMaximus,
+                    Bots.SelfAbsorbedBot,
+                    Bots.BotWithAPlot,
                 };
 
                 List<string> div4 = new List<string>
                 {
-                    Bots.Bottom,
-                    Bots.LaserBot,
-                    Bots.BotDefender,
+                    Bots.OneMoveBot,
                     Bots.Abilibot,
-                    Bots.ShieldBot,
-                    Bots.FiveXRandomBot,
-                    Bots.CountingBot,
-                    Bots.NegativeOneMoveBot,
+                    Bots.Bot618,
+                    Bots.LazyBot,
+                    Bots.BotsLimited,
+                    Bots.ChristopherColumbot,
+                    Bots.SavageBeastBot,
+                    Bots.Bloodbot,
                 };
-
+                /*
                 List<string> div5 = new List<string>
                 {
-                    Bots.BotsUnited,
-                    Bots.OneMoveBot,
+                    Bots.ShieldBot,
+                    Bots.GamblingBot,
+                    Bots.MarchingBot,
+                    Bots.AssassinBot,
                     Bots.RandomBot,
-                    Bots.BotRoss,
-                    Bots.Bothoven,
-                    Bots.Lobotomy,
-                    Bots.AdventurousKingBot,
-                    Bots.IdiotBot,
+                    Bots.FiveXRandomBot,
+                    Bots.BOTential,
+                    Bots.NegativeOneMoveBot,
                 };
 
                 List<string> div6 = new List<string>
                 {
-                    Bots.CountingBot,
-                    Bots.SavageBeastBot,
-                    Bots.BotDefender,
-                    Bots.Bothoven,
-                    Bots.BOTential,
-                    Bots.FiveXRandomBot,
-                    Bots.AmazeingBot,
-                    Bots.NegativeOneMoveBot,
-                };
-
-                List<string> div7 = new List<string>
-                {
-                    Bots.MarchingBot,
-                    Bots.SpeedrunnerBot,
-                    Bots.ShieldBot,
-                    Bots.AdventurousKingBot,
-                    Bots.SicklyBotChild,
-                    Bots.IdiotBot,
+                    Bots.LazyBot,
+                    Bots.RandomBot,
                     Bots.Lobotomy,
                     Bots.BotRoss,
+                    Bots.ShieldBot,
+                    Bots.Bothoven,
+                    Bots.AdventurousKingBot,
+                    Bots.IdiotBot,
+                };
+                */
+                List<string> div7 = new List<string>
+                {
+                    Bots.BotDefender,
+                    Bots.RestrictorBot,
+                    Bots.HitmanBot,
+                    Bots.BalanceBot,
+                    Bots.VirusBot,
+                    Bots.BattleBot,
+                    Bots.OnePieceRandomBot,
+                    Bots.SpeedrunnerBot,
                 };
 
                 List<string> div8 = new List<string>
                 {
+                    Bots.BottusMinimus,
+                    Bots.FarsightedBot,
+                    Bots.Both,
+                    Bots.Coinbot,
+                    Bots.BlindAsABot,
+                    Bots.BotsUnited,
+                    Bots.AbsobotZero,
                     Bots.FiveXRandomBot,
-                    Bots.RandomBot,
-                    Bots.AdventurousKingBot,
-                    Bots.NegativeOneMoveBot,
+                };
+
+
+                List<string> div9 = new List<string>
+                {
+                    Bots.Botgrabber,
+                    Bots.CountingBot,
+                    Bots.Botfish,
+                    Bots.InequalityBot,
                     Bots.IdiotBot,
-                    Bots.Bothoven,
+                    Bots.BOTential,
+                    Bots.BerserkerBot,
+                    Bots.RandomBot,
+                };
+                
+                List<string> div10 = new List<string>
+                {
+                    Bots.NegativeOneMoveBot,
+                    Bots.AmazeingBot,
+                    Bots.Bottom,
+                    Bots.AdventurousKingBot,
+                    Bots.SicklyBotChild,
                     Bots.BotRoss,
+                    Bots.Bothoven,
                     Bots.Lobotomy,
                 };
 
@@ -171,31 +198,21 @@ public class botMaster : MonoBehaviour
                 Debug.Log("Starting Tournament With: " + sb);
                 gameOver = false;
 
-                nonResettables.botTournament = new BotTournament(randomBots[0], randomBots[1], randomBots[2], randomBots[3], randomBots[4], randomBots[5], randomBots[6], randomBots[7], true);
+                //nonResettables.botTournament = new BotTournament(randomBots[0], randomBots[1], randomBots[2], randomBots[3], randomBots[4], randomBots[5], randomBots[6], randomBots[7], true);
 
-                //Div 1
+                //Div 1, 5-6
                 //nonResettables.botTournament = new BotTournament(div1[0], div1[1], div1[2], div1[3], div1[4], div1[5], div1[6], div1[7], false);
-
-                //Div 2
-                //nonResettables.botTournament = new BotTournament(div2[0], div2[1], div2[2], div2[3], div2[4], div2[5], div2[6], div2[7], false);
-
-                //Div 3
-                //nonResettables.botTournament = new BotTournament(div3[0], div3[1], div3[2], div3[3], div3[4], div3[5], div3[6], div3[7], false);
-
-                //Div 4 
-                //nonResettables.botTournament = new BotTournament(div4[0], div4[1], div4[2], div4[3], div4[4], div4[5], div4[6], div4[7], false);
-
-                //Div 5
                 //nonResettables.botTournament = new BotTournament(div5[0], div5[1], div5[2], div5[3], div5[4], div5[5], div5[6], div5[7], false);
-
-                //Div 6
                 //nonResettables.botTournament = new BotTournament(div6[0], div6[1], div6[2], div6[3], div6[4], div6[5], div6[6], div6[7], false);
 
-                //Div 7
-                //nonResettables.botTournament = new BotTournament(div7[0], div7[1], div7[2], div7[3], div7[4], div7[5], div7[6], div7[7], false, 7, 4);
-
-                //Div 8
+                //Div 2-4, 7-10
+                //nonResettables.botTournament = new BotTournament(div2[0], div2[1], div2[2], div2[3], div2[4], div2[5], div2[6], div2[7], false);
+                //nonResettables.botTournament = new BotTournament(div3[0], div3[1], div3[2], div3[3], div3[4], div3[5], div3[6], div3[7], false);
+                //nonResettables.botTournament = new BotTournament(div4[0], div4[1], div4[2], div4[3], div4[4], div4[5], div4[6], div4[7], false);
+                //nonResettables.botTournament = new BotTournament(div7[0], div7[1], div7[2], div7[3], div7[4], div7[5], div7[6], div7[7], false);
                 //nonResettables.botTournament = new BotTournament(div8[0], div8[1], div8[2], div8[3], div8[4], div8[5], div8[6], div8[7], false);
+                //nonResettables.botTournament = new BotTournament(div9[0], div9[1], div9[2], div9[3], div9[4], div9[5], div9[6], div9[7], false);
+                nonResettables.botTournament = new BotTournament(div10[0], div10[1], div10[2], div10[3], div10[4], div10[5], div10[6], div10[7], false);
             }
 
             var bots = nonResettables.botTournament.nextGame();
@@ -297,6 +314,48 @@ public class botMaster : MonoBehaviour
             botWhite = bots.teamWhite.botAInstance;
             botBlack = bots.teamBlack.botAInstance;
         }
+        else if (nonResettables.isBotTournament && SEASON_NAME.Contains("Marathon"))
+        {
+            string[] match = HelperFunctions.getRandomMarathonMatch("S1");
+
+            if (match != null)
+            {
+                string botOne = match[0];
+                string botTwo = match[1];
+                string ruleset = match[2];
+
+                nonResettables.ruleset = ruleset;
+
+                int rand = globalDefs.globalRand.Next(1, 3);
+
+                Type botOneType = Type.GetType(botOne + ", Assembly-CSharp");
+                Type botTwoType = Type.GetType(botTwo + ", Assembly-CSharp");
+
+                if (botOneType == null || botTwoType == null)
+                {
+                    gameOver = true;
+                    yield break;
+                }
+
+                if (!gameOver)
+                {
+                    botWhite = (BotTemplate)Activator.CreateInstance(botOneType, 1);
+
+                    botBlack = (BotTemplate)Activator.CreateInstance(botTwoType, -1);
+                }
+
+                if (rand == 1)
+                {
+                    botWhite = (BotTemplate)Activator.CreateInstance(botOneType, 1);
+                    botBlack = (BotTemplate)Activator.CreateInstance(botTwoType, -1);
+                }
+                else
+                {
+                    botWhite = (BotTemplate)Activator.CreateInstance(botTwoType, 1);
+                    botBlack = (BotTemplate)Activator.CreateInstance(botOneType, -1);
+                }
+            }
+        }
 
         if (!gameOver)
         {
@@ -307,20 +366,20 @@ public class botMaster : MonoBehaviour
             if (!nonResettables.isBotTournament)
             {
                 //Replace these with your bots if it is a tournament
-                botWhite = new BotsAndLadders(1);
+                botWhite = new Balbotro(1);
                 botBlack = new RandomBot(-1);
                 // For WCSingle
                 /*
                 int rand = globalDefs.globalRand.Next(1, 3);
                 if (rand == 1)
                 {
-                    botWhite = new Egbot(1);
-                    botBlack = new MercenaryBot(-1);
+                    botWhite = new TwoMoveBot(1);
+                    botBlack = new BotThatDoesStuff(-1);
                 }
                 else
                 {
-                    botWhite = new MercenaryBot(1);
-                    botBlack = new Egbot(-1);
+                    botWhite = new BotThatDoesStuff(1); 
+                    botBlack = new TwoMoveBot(-1);
                 }
                 */
             }
@@ -626,7 +685,167 @@ public class botMaster : MonoBehaviour
                     getPieceTypeInstance("AtomicQueen", -1),
                 };
             }
-            else //if (nonResettables.ruleset == "Normal")
+            else if (nonResettables.ruleset == "Reincarnating")
+            {
+
+                botWhitePawns = new List<Piece>
+                {
+                    getPieceTypeInstance("ReincarnatingPawn", 1),
+                    getPieceTypeInstance("ReincarnatingPawn", 1),
+                    getPieceTypeInstance("ReincarnatingPawn", 1),
+                    getPieceTypeInstance("ReincarnatingPawn", 1),
+                    getPieceTypeInstance("ReincarnatingPawn", 1),
+                    getPieceTypeInstance("ReincarnatingPawn", 1),
+                    getPieceTypeInstance("ReincarnatingPawn", 1),
+                    getPieceTypeInstance("ReincarnatingPawn", 1),
+                };
+
+                botWhiteRooks = new List<Piece>
+                {
+                    getPieceTypeInstance("ReincarnatingRook", 1),
+                    getPieceTypeInstance("ReincarnatingRook", 1),
+                };
+
+                botWhiteBishops = new List<Piece>
+                {
+                    getPieceTypeInstance("ReincarnatingBishop", 1),
+                    getPieceTypeInstance("ReincarnatingBishop", 1),
+                };
+                botWhiteKnights = new List<Piece>
+                {
+                    getPieceTypeInstance("ReincarnatingKnight", 1),
+                    getPieceTypeInstance("ReincarnatingKnight", 1),
+                };
+                botWhiteKing = new List<Piece>
+                {
+                    getPieceTypeInstance("King", 1)
+                };
+
+                botWhiteQueen = new List<Piece>
+                {
+                    getPieceTypeInstance("ReincarnatingQueen", 1)
+                };
+
+
+                botBlackPawns = new List<Piece>
+                {
+                    getPieceTypeInstance("ReincarnatingPawn", -1),
+                    getPieceTypeInstance("ReincarnatingPawn", -1),
+                    getPieceTypeInstance("ReincarnatingPawn", -1),
+                    getPieceTypeInstance("ReincarnatingPawn", -1),
+                    getPieceTypeInstance("ReincarnatingPawn", -1),
+                    getPieceTypeInstance("ReincarnatingPawn", -1),
+                    getPieceTypeInstance("ReincarnatingPawn", -1),
+                    getPieceTypeInstance("ReincarnatingPawn", -1),
+                };
+
+                botBlackRooks = new List<Piece>
+                {
+                    getPieceTypeInstance("ReincarnatingRook", -1),
+                    getPieceTypeInstance("ReincarnatingRook", -1),
+                };
+
+                botBlackBishops = new List<Piece>
+                {
+                    getPieceTypeInstance("ReincarnatingBishop", -1),
+                    getPieceTypeInstance("ReincarnatingBishop", -1),
+                };
+                botBlackKnights = new List<Piece>
+                {
+                    getPieceTypeInstance("ReincarnatingKnight", -1),
+                    getPieceTypeInstance("ReincarnatingKnight", -1),
+                };
+                botBlackKing = new List<Piece>
+                {
+                    getPieceTypeInstance("King", -1),
+                };
+
+                botBlackQueen = new List<Piece>
+                {
+                    getPieceTypeInstance("ReincarnatingQueen", -1),
+                };
+            }
+            else if (nonResettables.ruleset == "Fragile")
+            {
+
+                botWhitePawns = new List<Piece>
+                {
+                    getPieceTypeInstance("FragilePawn", 1),
+                    getPieceTypeInstance("FragilePawn", 1),
+                    getPieceTypeInstance("FragilePawn", 1),
+                    getPieceTypeInstance("FragilePawn", 1),
+                    getPieceTypeInstance("FragilePawn", 1),
+                    getPieceTypeInstance("FragilePawn", 1),
+                    getPieceTypeInstance("FragilePawn", 1),
+                    getPieceTypeInstance("FragilePawn", 1),
+                };
+
+                botWhiteRooks = new List<Piece>
+                {
+                    getPieceTypeInstance("FragileRook", 1),
+                    getPieceTypeInstance("FragileRook", 1),
+                };
+
+                botWhiteBishops = new List<Piece>
+                {
+                    getPieceTypeInstance("FragileBishop", 1),
+                    getPieceTypeInstance("FragileBishop", 1),
+                };
+                botWhiteKnights = new List<Piece>
+                {
+                    getPieceTypeInstance("FragileKnight", 1),
+                    getPieceTypeInstance("FragileKnight", 1),
+                };
+                botWhiteKing = new List<Piece>
+                {
+                    getPieceTypeInstance("FragileKing", 1)
+                };
+
+                botWhiteQueen = new List<Piece>
+                {
+                    getPieceTypeInstance("FragileQueen", 1)
+                };
+
+
+                botBlackPawns = new List<Piece>
+                {
+                    getPieceTypeInstance("FragilePawn", -1),
+                    getPieceTypeInstance("FragilePawn", -1),
+                    getPieceTypeInstance("FragilePawn", -1),
+                    getPieceTypeInstance("FragilePawn", -1),
+                    getPieceTypeInstance("FragilePawn", -1),
+                    getPieceTypeInstance("FragilePawn", -1),
+                    getPieceTypeInstance("FragilePawn", -1),
+                    getPieceTypeInstance("FragilePawn", -1),
+                };
+
+                botBlackRooks = new List<Piece>
+                {
+                    getPieceTypeInstance("FragileRook", -1),
+                    getPieceTypeInstance("FragileRook", -1),
+                };
+
+                botBlackBishops = new List<Piece>
+                {
+                    getPieceTypeInstance("FragileBishop", -1),
+                    getPieceTypeInstance("FragileBishop", -1),
+                };
+                botBlackKnights = new List<Piece>
+                {
+                    getPieceTypeInstance("FragileKnight", -1),
+                    getPieceTypeInstance("FragileKnight", -1),
+                };
+                botBlackKing = new List<Piece>
+                {
+                    getPieceTypeInstance("FragileKing", -1),
+                };
+
+                botBlackQueen = new List<Piece>
+                {
+                    getPieceTypeInstance("FragileQueen", -1),
+                };
+            }
+            else if (nonResettables.ruleset == "Normal" || true)
             {
 
                 botWhitePawns = new List<Piece>
@@ -964,8 +1183,17 @@ public class botMaster : MonoBehaviour
         }
         else
         {
+            NextMove nextMove;
             var watch = System.Diagnostics.Stopwatch.StartNew();
-            NextMove nextMove = currentBot.nextMove();
+            try
+            {
+                nextMove = currentBot.nextMove();
+            }
+            catch (Exception e)
+            {
+                nextMove = getRandomBotMove(currentBot);
+                Debug.LogError(e);
+            }
             watch.Stop();
             watchMS = watch.ElapsedMilliseconds;
 
@@ -1045,7 +1273,7 @@ public class botMaster : MonoBehaviour
                 }
             }
 
-            if (currentBot.name == "Bots Limited")
+            if (currentBot.name == "Bots Limited" && nonResettables.playAudio)
             {
                 foreach (int note in BotsLimited.bhNotesToPlay)
                 {
@@ -1264,7 +1492,7 @@ public class botMaster : MonoBehaviour
             else
             {
                 Debug.Log("Game Over - Tie");
-                bgs.result = "Draw by both kings death";
+                bgs.result = "Draw by Both Kings Death";
             }
 
             kingDead = true;
@@ -1291,7 +1519,7 @@ public class botMaster : MonoBehaviour
             else
             {
                 Debug.Log("Game Over - Tie");
-                bgs.result = "Draw by both kings death";
+                bgs.result = "Draw by Both Kings Death";
             }
 
             kingDead = true;
@@ -1475,7 +1703,7 @@ public class botMaster : MonoBehaviour
                 yield return new WaitForSeconds(0.25f);
             }
 
-            yield return new WaitForSeconds(5f);
+            yield return new WaitForSeconds(nonResettables.checkmateWaitTime);
 
             if (bgs.winnerName == "Thinking Bot II" && nonResettables.playAudio)
             {
@@ -1723,8 +1951,6 @@ public class botMaster : MonoBehaviour
         sb.AppendLine(bgs.winner + " " + bgs.result);
         sb.AppendLine("The match took " + bgs.numTurns + " turns");
 
-        helper.addBotMessage("This match took " + bgs.numTurns + " turns");
-
         sb.AppendLine("Penalties: " + bgs.white + ": " + bgs.whitePenalties + ", " + bgs.black + ": " + bgs.blackPenalties);
 
         sb.AppendLine(bgs.white + " started with " + bgs.whitePoints + "pts");
@@ -1754,7 +1980,7 @@ public class botMaster : MonoBehaviour
         }
 
         helper.addBotMessage(" " + bgs.white + " (White) vs (Black) " + bgs.black);
-        helper.addBotMessage(" " + bgs.winner + " " + bgs.result);
+        helper.addBotMessage(" This match took " + bgs.numTurns + " turns. " + bgs.winner + " " + bgs.result);
     }
 
     public static void resetBotPieces(BotTemplate bot)

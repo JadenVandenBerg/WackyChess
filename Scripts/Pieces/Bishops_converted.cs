@@ -2725,7 +2725,7 @@ public class FusionBishop : Piece
         }
     }
 }
-/*
+
 public class ReincarnatingBishop : Piece
 {
     public bool disabled { get; set; } = false;
@@ -2805,7 +2805,7 @@ public class ReincarnatingBishop : Piece
         }
     }
 }
-*/
+
 public class ShortBishop : Piece
 {
     public bool disabled { get; set; } = false;

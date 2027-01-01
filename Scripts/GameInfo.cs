@@ -113,6 +113,7 @@ public static class nonResettables
     public static bool playAudio { get; set; } = false;
     public static bool postElo { get; set; } = false;
     public static float waitTime { get; set; } = 0f;
+    public static float checkmateWaitTime { get; set; } = 5f;
 
     public static void calculateElo(Bot botA, Bot botB, string winner)
     {
@@ -208,6 +209,8 @@ public static class nonResettables
                 "TenXRandomBot",
                 "Coinbot",
                 "BotsAndLadders",
+                "BotsUniversal",
+                "Balbotro",
             });
         }
 
@@ -480,6 +483,15 @@ public static class Bots
     public const string SelfAbsorbedBot = "SelfCenteredBot";
     public const string Coinbot = "Coinbot";
     public const string Botgrabber = "Botgrabber";
+
+    public const string BotsAndLadders = "BotsAndLadders";
+    public const string ChatterBot = "ChatterBot";
+    public const string FarsightedBot = "FarsightedBot";
+    public const string BottusMinimus = "BottusMinimus";
+    public const string BattleBot = "BattleBot";
+    public const string AbsobotZero = "AbsobotZero";
+    public const string BotOfWar = "BotOfWar";
+    public const string BotsLimited = "BotsLimited";
 }
 
 public static class globalDefs

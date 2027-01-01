@@ -826,7 +826,8 @@ public class UndoMoveBotHelperFunctions : MonoBehaviour
         {
             if (checkState(deadPiece, PieceState.Reincarnating))
             {
-                Piece newPiece = getRandomSimulatedPieceInstance(deadPiece.baseType, deadPiece.color);
+                //Piece newPiece = getRandomSimulatedPieceInstance(deadPiece.baseType, deadPiece.color);
+                Piece newPiece = Spawnables.create(deadPiece.baseType, deadPiece.color, true);
 
                 updateBoardState(new coords(deadPiece.position.x - 1, deadPiece.position.y - 1), deadPiece, "r", bs);
                 updateBoardState(new coords(deadPiece.startSquare.x - 1, deadPiece.startSquare.y - 1), newPiece, "a", bs);

@@ -2968,7 +2968,7 @@ public class FusionQueen : Piece
         }
     }
 }
-/*
+
 public class ReincarnatingQueen : Piece
 {
     public bool disabled { get; set; } = false;
@@ -3048,7 +3048,7 @@ public class ReincarnatingQueen : Piece
         }
     }
 }
-*/
+
 public class ShortQueen : Piece
 {
     public bool disabled { get; set; } = false;

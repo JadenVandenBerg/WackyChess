@@ -2756,7 +2756,7 @@ public class FusionRook : Piece
         }
     }
 }
-/*
+
 public class ReincarnatingRook : Piece
 {
     public bool disabled { get; set; } = false;
@@ -2837,7 +2837,7 @@ public class ReincarnatingRook : Piece
         }
     }
 }
-*/
+
 public class ShortRook : Piece
 {
     public bool disabled { get; set; } = false;

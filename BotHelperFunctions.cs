@@ -2339,8 +2339,14 @@ public class BotHelperFunctions : MonoBehaviour
 
     public static BoardState simulatePieceMove(BotTemplate bot, BoardState bs_, Piece piece, coords coords) {
         // Reset positions and clone bs
+        
         resetPiecePositions(null, bs_.boardGrid);
         BoardState bs = copyBoardState(bs_);
+
+        if (piece == null)
+        {
+            return bs;
+        }
 
         tempInfo.stackingStates = PieceState.None;
 
@@ -3009,7 +3015,8 @@ public class BotHelperFunctions : MonoBehaviour
         {
             if (checkState(deadPiece, PieceState.Reincarnating))
             {
-                Piece newPiece = getRandomPieceInstance(deadPiece.baseType, deadPiece.color);
+                //Piece newPiece = getRandomPieceInstance(deadPiece.baseType, deadPiece.color);
+                Piece newPiece = Spawnables.create(deadPiece.baseType, deadPiece.color, true);
                 Destroy(newPiece.go);
 
                 updateBoardState(new coords(deadPiece.position.x - 1, deadPiece.position.y - 1), deadPiece, "r", bs);

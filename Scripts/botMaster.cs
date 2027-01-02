@@ -60,7 +60,7 @@ public class botMaster : MonoBehaviour
         SEASON_NAME = "SEASON10";
         nonResettables.playAudio = true;
         nonResettables.logMatch = false;
-        botmaniaActive = false;
+        botmaniaActive = true;
         nonResettables.ruleset = "Wacky";
         nonResettables.postElo = false;
         timeForPenalty = 5000; //This is in milliseconds.
@@ -186,7 +186,7 @@ public class botMaster : MonoBehaviour
                     Bots.BerserkerBot,
                     Bots.RandomBot,
                 };
-                
+
                 List<string> div10 = new List<string>
                 {
                     Bots.NegativeOneMoveBot,
@@ -383,15 +383,15 @@ public class botMaster : MonoBehaviour
                 /*int rand = globalDefs.globalRand.Next(1, 3);
                 if (rand == 1)
                 {
-                    botWhite = new BotsUniversal(1);
-                    botBlack = new BotsLimited(-1);
+                    botWhite = new Team8Bot(1);
+                    botBlack = new IHateOneMoveBot(-1);
                 }
                 else
                 {
-                    botWhite = new BotsLimited(1); 
-                    botBlack = new BotsUniversal(-1);
-                }*/
-                
+                    botWhite = new IHateOneMoveBot(1);
+                    botBlack = new Team8Bot(-1);
+                }
+
             }
 
             if ((nonResettables.isBotTournament && !nonResettables.isDuos) || !nonResettables.isBotTournament)
@@ -1530,7 +1530,7 @@ public class botMaster : MonoBehaviour
                 if (currentBot.checkpoints.Count == 0)
                 {
                     currentBot.finished = true;
-                     
+
                     List<OrderedDictionary> lbs = JsonConvert.DeserializeObject<List<OrderedDictionary>>(File.ReadAllText(botmaniaPath));
 
                     OrderedDictionary lb = lbs[trackIndex - 1];

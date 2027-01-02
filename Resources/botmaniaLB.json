@@ -1,5 +1,6 @@
 [
   {
+    "Botmania": 3.01400018,
     "Random Bot": 7.0,
     "Marching Bot": 11.156,
     "One Move Bot": 11.604,
@@ -13,16 +14,20 @@
     "Aggro Bot": 57.46301
   },
   {
+    "Botmania": 3.026,
     "Christopher Columbot": 14.0930014,
     "Aggro Bot": 15.817,
+    "One Move Bot": 17.842,
     "Absobot Zero": 19.0,
     "Virus Bot": 19.28,
     "Restrictor Bot": 53.597
   },
   {
+    "Botmania": 27.1139927,
     "Bottus Minimus": 51.0
   },
   {
+    "Botmania": 3.02,
     "Assassin Bot": 7.68199968,
     "YOLO Bot": 8.113,
     "Christopher Columbot": 16.6780014,
@@ -31,11 +36,14 @@
     "Aggro Bot": 18.8450031,
     "Bottus Minimus": 32.0,
     "Equality Bot": 35.304,
-    "Absobot Zero": 53.0
+    "Absobot Zero": 53.0,
+    "One Move Bot": 54.675
   },
   {
+    "Botmania": 11.1039991,
     "Restrictor Bot": 16.17,
     "Assassin Bot": 46.7409935,
-    "Christopher Columbot": 48.36501
+    "Christopher Columbot": 48.36501,
+    "One Move Bot": 67.36
   }
 ]

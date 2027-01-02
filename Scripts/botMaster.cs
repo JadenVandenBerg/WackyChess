@@ -28,8 +28,9 @@ public class botMaster : MonoBehaviour
     public AudioSource trackFinish;
     public AudioSource worldRecord;
     public int timeForPenalty;
-    public bool botmaniaActive = true;
+    public bool botmaniaActive = false;
     private string botmaniaPath = Application.dataPath + "/Resources/CarterBots/botmaniaLBOfficial.json";
+    //private string botmaniaPath = @"C:/Users/fuzzy/Wacky Chess/Assets/Resources/botmaniaLB.json";
     //public string botmaniaPath = @"C:/Users/Jay/Wacky Chess/Assets/Resources/CarterBots/botmaniaLBOfficial.json";
     public int trackIndex;
     GameLogger logger = new GameLogger();
@@ -54,14 +55,14 @@ public class botMaster : MonoBehaviour
         //and replace it with
         //List<string> randomBots = new List<string>{"fsaf", "asd", "asdad", "asdasd", "asdad", "asda", "asdad", "ads"};
 
-        nonResettables.isBotTournament = true;
+        nonResettables.isBotTournament = false;
         nonResettables.isDuos = false;
         SEASON_NAME = "SEASON10";
         nonResettables.playAudio = true;
-        nonResettables.logMatch = true;
-        botmaniaActive = true;
+        nonResettables.logMatch = false;
+        botmaniaActive = false;
         nonResettables.ruleset = "Wacky";
-        nonResettables.postElo = true;
+        nonResettables.postElo = false;
         timeForPenalty = 5000; //This is in milliseconds.
         nonResettables.checkmateWaitTime = 5f;
 
@@ -375,11 +376,11 @@ public class botMaster : MonoBehaviour
             if (!nonResettables.isBotTournament)
             {
                 //Replace these with your bots if it is a tournament
-                //botWhite = new BotsUniversal(1);
-                //botBlack = new RandomBot(-1);
+                botWhite = new Nothoven(1);
+                botBlack = new Bothoven(-1);
 
                 // For WCSingle
-                int rand = globalDefs.globalRand.Next(1, 3);
+                /*int rand = globalDefs.globalRand.Next(1, 3);
                 if (rand == 1)
                 {
                     botWhite = new BotsUniversal(1);
@@ -389,7 +390,7 @@ public class botMaster : MonoBehaviour
                 {
                     botWhite = new BotsLimited(1); 
                     botBlack = new BotsUniversal(-1);
-                }
+                }*/
                 
             }
 
@@ -1299,6 +1300,18 @@ public class botMaster : MonoBehaviour
                 }
             }
 
+            if (currentBot.name == "Nothoven" && nonResettables.playAudio)
+            {
+                foreach (AudioSource audio in bothovenAudio)
+                {
+                    audio.Stop();
+                }
+                foreach (int note in Nothoven.nhNotesToPlay)
+                {
+                    bothovenAudio[note].Play();
+                }
+            }
+
             if (currentBot.name == "Bots Limited" && nonResettables.playAudio)
             {
                 foreach (int note in BotsLimited.bhNotesToPlay)
@@ -1533,8 +1546,9 @@ public class botMaster : MonoBehaviour
 
                         else
                         {
+                            float diff = currentBot.raceTime - Convert.ToSingle(lb[currentBot.name]);
                             botHasFasterTime = true;
-                            helper.addBotMessage(currentBot.name + " finished Track " + trackIndex + " with a time of " + currentBot.raceTime + ". No PB.");
+                            helper.addBotMessage(currentBot.name + " finished Track " + trackIndex + " with a time of " + currentBot.raceTime + ". (+" + diff + " PB.)");
                         }
                     }
 

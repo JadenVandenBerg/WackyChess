@@ -67,85 +67,307 @@ public class Botmania : BotTemplate
         new List<coords> { new coords(4, 2), new coords(3, 4), new coords(7, 5)},
     };
 
-    public static List<coords> testTrack1 = new List<coords> { new coords(3, 3), new coords(5, 3), new coords(4,3)};
-    public static List<coords> testTrack1b = new List<coords> { new coords(3, 6), new coords(5, 6), new coords(4, 6) };
+    public static List<coords> testTrack1 = new List<coords> { new coords(3, 3), new coords(5, 3), new coords(4, 3)};
+    public static List<coords> testTrack1b = new List<coords> { new coords(3, 6), new coords(5, 6), new coords(4, 6)};
+
+    /*List<coords> oppCps;
+    bool firstTurn = true;*/
+
+    List<coords> targetCoordsList = new List<coords> { new coords(1, 1), new coords(1, 8), new coords(8, 8), new coords(8, 1)};
+    coords targetCoords = new coords(1, 1);
+    int targetIndex = 1;
 
     override
 
 	public NextMove nextMove()
 	{
-		float bestMoveDiff = -1000;
-		List<NextMove> validMoves = new List<NextMove>();
-		List<NextMove> allMoves = getAllPossibleBotMovesAndAbilities(this, this.currentBoardState, this.color);
+        /*if (firstTurn)
+        {
+            foreach (coords checkpoint_ in this.checkpoints)
+            {
+                coords oppCp = checkpoint_;
+                oppCp.y = oppCp.y * -1 + 9;
+            }
+        }*/
 
-		foreach (NextMove nextMove in allMoves)
-		{
-			Piece piece;
-			coords coords;
-			string moveType = nextMove.moveType;
+        if (!this.finished)
+        {
+            foreach (coords checkpoint_ in this.checkpoints)
+            {
+                highlightSquare(findSquare(checkpoint_.x, checkpoint_.y), Color.blue);
+            }
 
-			if (moveType == "move")
-			{
-				Move mv = nextMove.move;
+            float bestMoveDiff = -1000;
+            List<NextMove> validMoves = new List<NextMove>();
+            List<NextMove> allMoves = getAllPossibleBotMovesAndAbilities(this, this.currentBoardState, this.color);
 
-				piece = mv.p;
-				coords = mv.coords;
-			}
-			else
-			{
-				PieceAbility pa = nextMove.ability;
+            foreach (NextMove nextMove in allMoves)
+            {
+                float diff = 0;
+                Piece piece;
+                coords coords;
+                string moveType = nextMove.moveType;
 
-				piece = pa.piece;
-				coords = pa.coords;
-			}
+                if (moveType == "move")
+                {
+                    Move mv = nextMove.move;
 
-			BoardState originalBoardState = this.currentBoardState;
+                    piece = mv.p;
+                    coords = mv.coords;
+                }
+                else
+                {
+                    PieceAbility pa = nextMove.ability;
 
-			BoardState cloneState;
-			if (moveType == "move")
-			{
-				cloneState = simulatePieceMove(this, this.currentBoardState, piece, coords);
-			}
-			else
-			{
-				cloneState = simulatePieceAbility(this, this.currentBoardState, nextMove.ability);
-			}
-			this.currentBoardState = cloneState;
+                    piece = pa.piece;
+                    coords = pa.coords;
+                }
 
-			List<float> pointsOnBoard = getPointsOnBoardState(cloneState, true);
-			float botPoints = this.color == 1 ? pointsOnBoard[0] : pointsOnBoard[1];
-			float oppPoints = this.color == -1 ? pointsOnBoard[0] : pointsOnBoard[1];
+                BoardState originalBoardState = this.currentBoardState;
 
+                BoardState cloneState;
+                if (moveType == "move")
+                {
+                    cloneState = simulatePieceMove(this, this.currentBoardState, piece, coords);
+                }
+                else
+                {
+                    cloneState = simulatePieceAbility(this, this.currentBoardState, nextMove.ability);
+                }
+                this.currentBoardState = cloneState;
 
-			float diff = botPoints - oppPoints;
-			if (diff >= bestMoveDiff)
-			{
-				if (diff > bestMoveDiff)
-				{
-					validMoves.Clear();
-				}
+                List<Piece> piecesOnBoard = getPiecesOnBoardState(cloneState, this.color);
 
-				bestMoveDiff = diff;
-				validMoves.Add(nextMove);
-			}
+                foreach (Piece piece1 in piecesOnBoard)
+                {
+                    if (this.checkpoints.Contains(piece1.position))
+                    {
+                        diff += 1000000;
+                    }
+                }
 
-			this.currentBoardState = originalBoardState;
-		}
+                if (diff == 0)
+                {
+                    foreach (coords checkpoint in this.checkpoints)
+                    {
+                        foreach (Piece piece1 in piecesOnBoard)
+                        {
+                            float distance;
+                            float distanceX = Math.Abs(piece1.position.x - checkpoint.x);
+                            float distanceY = Math.Abs(piece1.position.y - checkpoint.y);
+                            distance = (float)Math.Sqrt(distanceX * distanceX + distanceY * distanceY);
+                            diff += 11.32f - distance;
+                        }
+                    }
+                }
 
-		System.Random rand = new System.Random();
-		int rndIdx = rand.Next(validMoves.Count);
+                if (diff >= bestMoveDiff)
+                {
+                    if (diff > bestMoveDiff)
+                    {
+                        validMoves.Clear();
+                    }
 
-		NextMove move = validMoves[rndIdx];
+                    bestMoveDiff = diff;
+                    validMoves.Add(nextMove);
+                }
 
-		if (move.moveType == "move")
-		{
-			move.move.p = getOriginalPieceFromClone(move.move.p);
-		}
-		else
-		{
-			move.ability.piece = getOriginalPieceFromClone(move.ability.piece);
-		}
-        return move;
+                this.currentBoardState = originalBoardState;
+            }
+
+            System.Random rand = new System.Random();
+            int rndIdx = rand.Next(validMoves.Count);
+
+            NextMove move = validMoves[rndIdx];
+
+            if (move.moveType == "move")
+            {
+                move.move.p = getOriginalPieceFromClone(move.move.p);
+            }
+            else
+            {
+                move.ability.piece = getOriginalPieceFromClone(move.ability.piece);
+            }
+            return move;
+        }
+
+        else
+        {
+            if (targetCoords.x != 0 && targetCoords.y != 0)
+            {
+                highlightSquare(findSquare(targetCoords.x, targetCoords.y), Color.cyan);
+            }
+
+            float bestMoveDiff = -1000;
+            List<NextMove> validMoves = new List<NextMove>();
+            List<NextMove> allMoves = getAllPossibleBotMovesAndAbilities(this, this.currentBoardState, this.color);
+
+            foreach (NextMove nextMove in allMoves)
+            {
+                Piece piece;
+                coords coords;
+                string moveType = nextMove.moveType;
+
+                if (moveType == "move")
+                {
+                    Move mv = nextMove.move;
+
+                    piece = mv.p;
+                    coords = mv.coords;
+                }
+                else
+                {
+                    PieceAbility pa = nextMove.ability;
+
+                    piece = pa.piece;
+                    coords = pa.coords;
+                }
+
+                BoardState originalBoardState = this.currentBoardState;
+
+                BoardState cloneState;
+                if (moveType == "move")
+                {
+                    cloneState = simulatePieceMove(this, this.currentBoardState, piece, coords);
+                }
+                else
+                {
+                    cloneState = simulatePieceAbility(this, this.currentBoardState, nextMove.ability);
+                }
+                this.currentBoardState = cloneState;
+
+                List<NextMove> allMovesOpp = getAllPossibleBotMovesAndAbilities(this, cloneState, this.color * -1);
+
+                NextMove bestOppNextMove;
+                float bestOppMoveDiff = +1000;
+
+                List<Piece> piecesOnBoard = getPiecesOnBoardState(cloneState, this.color);
+                List<Piece> piecesOnBoardOpp = getPiecesOnBoardState(cloneState, this.color * -1);
+
+                float botPointsT = 0;
+
+                foreach (Piece item in piecesOnBoard)
+                {
+                    float distance = -14;
+                    if (targetCoords.x == -1)
+                    {
+                        distance += 0;
+                    }
+                    else
+                    {
+                        distance += Math.Abs(item.position.x - targetCoords.x) + Math.Abs(item.position.y - targetCoords.y);
+                    }
+                    botPointsT += (distance * -1) / 2;
+                }
+
+                foreach (NextMove nextMoveOpp in allMovesOpp)
+                {
+                    Piece pieceOpp;
+                    coords coordsOpp;
+
+                    string moveTypeOpp = nextMoveOpp.moveType;
+
+                    if (moveTypeOpp == "move")
+                    {
+                        Move mv = nextMoveOpp.move;
+
+                        pieceOpp = mv.p;
+                        coordsOpp = mv.coords;
+                    }
+                    else
+                    {
+                        PieceAbility pa = nextMoveOpp.ability;
+
+                        pieceOpp = pa.piece;
+                        coordsOpp = pa.coords;
+                    }
+
+                    BoardState originalBoardState_ = this.currentBoardState;
+                    BoardState cloneState_;
+                    if (moveTypeOpp == "move")
+                    {
+                        cloneState_ = simulatePieceMove(this, this.currentBoardState, pieceOpp, coordsOpp);
+                    }
+                    else
+                    {
+                        cloneState_ = simulatePieceAbility(this, this.currentBoardState, nextMoveOpp.ability);
+                    }
+                    this.currentBoardState = originalBoardState_;
+
+                    List<float> pointsOnBoard = getPointsOnBoardState(cloneState_, true);
+                    float botPoints = this.color == 1 ? pointsOnBoard[0] : pointsOnBoard[1];
+                    float oppPoints = this.color == -1 ? pointsOnBoard[0] : pointsOnBoard[1];
+
+                    botPoints += botPointsT;
+
+                    float diff = botPoints - oppPoints;
+                    if (diff < bestOppMoveDiff)
+                    {
+                        bestOppMoveDiff = diff;
+                        bestOppNextMove = nextMoveOpp;
+                    }
+                }
+
+                if (bestOppMoveDiff >= bestMoveDiff)
+                {
+                    if (bestOppMoveDiff > bestMoveDiff)
+                    {
+                        validMoves.Clear();
+                    }
+
+                    bestMoveDiff = bestOppMoveDiff;
+                    validMoves.Add(nextMove);
+                }
+
+                this.currentBoardState = originalBoardState;
+            }
+
+            System.Random rand = new System.Random();
+            int rndIdx = rand.Next(validMoves.Count);
+
+            NextMove move = validMoves[rndIdx];
+
+            bool reachedTarget = false;
+
+            List<Piece> pieces = getPiecesOnBoardState(this.currentBoardState, this.color);
+
+            foreach (Piece piece in pieces)
+            {
+                if (piece.position.x == targetCoords.x && piece.position.y == targetCoords.y)
+                {
+                    reachedTarget = true;
+                }
+            }
+
+            if (move.moveType == "move")
+            {
+                move.move.p = getOriginalPieceFromClone(move.move.p);
+                if (move.move.p.position.x == targetCoords.x && move.move.p.position.y == targetCoords.y)
+                {
+                    reachedTarget = true;
+                }
+            }
+            else
+            {
+                move.ability.piece = getOriginalPieceFromClone(move.ability.piece);
+            }
+
+            if (reachedTarget)
+            {
+                targetCoords = targetCoordsList[targetIndex];
+
+                if (targetIndex >= 3)
+                {
+                    targetIndex = 0;
+                }
+                else
+                {
+                    targetIndex += 1;
+                }
+            }
+
+            return move;
+        }
 	}
 }
 
